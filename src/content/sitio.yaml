@@ -1,6 +1,6 @@
 # Rótulos de interfaz y metadatos del <head>.
-# Ningún componente .astro lleva una frase escrita a mano: la fase 3 se
-# redacta tocando este archivo, sin abrir un .astro.
+# Ningún componente .astro lleva una frase escrita a mano: los
+# textos se cambian en este archivo, sin abrir un .astro.
 general:
   titulo: "Francisco Manuel — Análisis de sistemas"
   descripcion: "Estudiante de 5.º año de Ingeniería en Sistemas de Información (UTN FRM, Mendoza). Me interesa una pasantía o un puesto de analista de sistemas. Hice con un compañero el sistema de stock del servicio de Microbiología del Hospital Notti."
@@ -27,7 +27,7 @@ general:
   contactoTitulo: "¿Buscás un analista de sistemas?"
   contactoBajada: "Me interesa una pasantía o un puesto. Escribime y charlamos."
 
-  # Los seis bloques del caso de la fase 4
+  # Los bloques del caso
   rotuloProblema: "Problema"
   rotuloRelevamiento: "Relevamiento"
   rotuloRequerimientos: "Requerimientos"

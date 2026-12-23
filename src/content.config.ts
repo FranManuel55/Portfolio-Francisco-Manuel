@@ -8,7 +8,7 @@ import { z } from 'astro/zod';
    obligatorio: ya no existe la colección por convención de carpeta. */
 
 /* Rótulos de interfaz y metadatos del <head>. Existe para que ningún .astro
-   lleve una frase escrita a mano: AGENTS.md pide los textos separados del
+   lleve una frase escrita a mano: los textos van separados del
    diseño, y eso incluye los rótulos de la navegación y del conmutador. */
 const sitio = defineCollection({
   loader: file('src/content/sitio.yaml'),
@@ -193,11 +193,10 @@ const proyectos = defineCollection({
       stack: z.array(z.string()),
       orden: z.number(),
 
-      /* Los seis bloques del caso que pide la fase 4. Van acá y no en el
+      /* Los bloques del caso. Van acá y no en el
          cuerpo Markdown porque el componente los renderiza como un <dl> de
          seis <dt>/<dd>, y un <Content /> no se puede partir en seis <dd>.
-         Opcionales: hoy están vacíos y se completan después de la entrevista,
-         que AGENTS.md exige antes de redactar. */
+         Opcionales: el bloque que falta no se muestra. */
       problema: z.string().optional(),
       relevamiento: z.string().optional(),
       /* En un proyecto de datos el segundo bloque no es un relevamiento con

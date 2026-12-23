@@ -30,7 +30,7 @@ pasos:
 # pilares. Es la sección con densidad de rojo CERO (regla del hospital).
 superficie: claro
 
-# RESTRICCIÓN DURA de AGENTS.md: nada de capturas, datos reales ni enlace a
+# RESTRICCIÓN DURA: nada de capturas, datos reales ni enlace a
 # la app. Por eso este proyecto no lleva `miniatura` ni `enlace`, y nunca va
 # a llevarlos. Es un sistema interno del servicio.
 tituloHueco: "Sin capturas"
