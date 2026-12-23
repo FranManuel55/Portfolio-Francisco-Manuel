@@ -103,6 +103,7 @@ general:
     institucional: "Institucional"
     facultad: "Facultad"
     cliente: "Cliente"
+    personal: "Personal"
 
   # 404
   errorTitulo: "Esta página no existe."
@@ -208,6 +209,7 @@ en:
     institucional: "Institutional"
     facultad: "University"
     cliente: "Client"
+    personal: "Personal"
 
   errorTitulo: "This page doesn't exist."
   errorLinea: "The link may be mistyped, or the page may have moved."

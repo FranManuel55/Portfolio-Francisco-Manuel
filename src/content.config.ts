@@ -71,7 +71,7 @@ const sitio = defineCollection({
     nuevaPestana: z.string(),
     rotuloEstado: z.string(),
     rotuloPeriodo: z.string(),
-    categorias: z.object({ institucional: z.string(), facultad: z.string(), cliente: z.string() }),
+    categorias: z.object({ institucional: z.string(), facultad: z.string(), cliente: z.string(), personal: z.string() }),
     rotuloProblema: z.string(),
     rotuloRelevamiento: z.string(),
     rotuloRequerimientos: z.string(),
@@ -187,7 +187,7 @@ const proyectos = defineCollection({
          no muestra el bloque antes que inventarlo. */
       rol: z.string().default(''),
       /* De dónde sale el proyecto: ordena la grilla y se muestra como rótulo. */
-      categoria: z.enum(['institucional', 'facultad', 'cliente']),
+      categoria: z.enum(['institucional', 'facultad', 'cliente', 'personal']),
       /* Quién más trabajó. Se dice siempre que no fue individual. */
       equipo: z.string().optional(),
       stack: z.array(z.string()),

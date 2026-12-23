@@ -773,6 +773,8 @@
   .tarjetas { grid-template-columns: repeat(12, minmax(0, 1fr)); }
   .tarjeta { grid-column: span 5; }
   .tarjeta:nth-child(4n+1), .tarjeta:nth-child(4n+4) { grid-column: span 7; }
+  /* Si son justo tres van parejas: con el ritmo quedaba una suelta abajo. */
+  .tarjeta:first-child:nth-last-child(3), .tarjeta:first-child:nth-last-child(3) ~ .tarjeta { grid-column: span 4; }
 }
 
 .tarjeta {

@@ -11,6 +11,7 @@ Mi portfolio personal. Soy estudiante de Ingeniería en Sistemas de Información
 | **Stock para Microbiología, Hospital Notti** | Sistema de inventario que usa el servicio. Es interno, así que no hay capturas ni enlace. | Relevamiento, frontend y aportes en backend, en un equipo de dos |
 | **CS2: precio antes de salir** ([sitio](https://franmanuel55.github.io/CS_Skins_app/) · [código](https://github.com/FranManuel55/CS_Skins_app)) | Proyecto de la facultad que estima el precio de un skin el día que sale. | Investigación del problema y análisis del mercado, en un equipo de siete |
 | **Carpas Tipitipi** ([sitio](https://carpas-tipi-tipi.vercel.app) · [código](https://github.com/FranManuel55/Carpas-TipiTipi)) | Landing para un alquiler de carpas en Mendoza. | Desarrollo completo |
+| **LifeJoy** ([sitio](https://lifejoy.vercel.app/login) · [código](https://github.com/FranManuel55/LifeJoy)) | Un juego de rol con tus hábitos: cumplirlos da experiencia y descuidarlos quita vida. | Diseño de las reglas y desarrollo completo |
 
 ## Cómo está hecho
 

@@ -124,7 +124,7 @@
 
 /* ---- celular y tablet: los nombres arriba, en fila ---- */
 @media (max-width: 59.99rem) {
-  .vitrina-lista { grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.8fr) minmax(0, 1fr); gap: 0.9rem; }
+  .vitrina-lista { grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.7fr) repeat(2, minmax(0, 1fr)); gap: 0.9rem; }
   .ficha-tab { padding: 0.5rem 0 0.8rem; align-content: end; }
   .ficha-tab-titulo { font-size: clamp(1.02rem, 0.7rem + 1.6vw, 1.35rem); line-height: 1.2; }
   .ficha-tab-meta, .ficha-tab-largo { display: none; }
