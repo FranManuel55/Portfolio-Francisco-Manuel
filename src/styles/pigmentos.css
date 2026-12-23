@@ -1,0 +1,110 @@
+/* ===========================================================================
+   PIGMENTOS
+   Un solo color acompaña al bermellón: el índigo (ai) de las estampas, y
+   apagado. Hubo una versión con cuatro, uno por sección (v8), y a Francisco
+   le resultó demasiado: antes de sumar otro color, acordate de eso.
+
+   Va en trazos de título, aguadas, bordes de lámina y el agua. Nunca en
+   texto, números, íconos ni fondos de sección.
+
+   .con-indigo define --pig para lo que tiene adentro. Sin esa clase todo
+   queda en tinta: es lo que usa el Notti.
+   =========================================================================== */
+
+:root {
+  --indigo: #55789A;
+
+  /* la cordillera: tinta, apenas teñida */
+  --plano-1: color-mix(in oklab, #C65F78 26%, var(--color-tinta));
+  --plano-2: color-mix(in oklab, #74599B 26%, var(--color-tinta));
+  --plano-3: color-mix(in oklab, #2F6699 38%, var(--color-tinta));
+  --plano-4: color-mix(in oklab, #1F5668 38%, var(--color-tinta));
+  --alba: #F0A254;
+  --alba-op: 0.2;
+  --niebla: #FBF6EC;
+  --niebla-op: 0.5;
+  --aguada-op: 0.13;
+}
+:root:not([data-theme="light"]) {
+  --indigo: #6C8CA8;
+
+  --plano-1: color-mix(in oklab, #EE94A6 26%, var(--color-tinta));
+  --plano-2: color-mix(in oklab, #B59AE0 26%, var(--color-tinta));
+  --plano-3: color-mix(in oklab, #79B0E4 38%, var(--color-tinta));
+  --plano-4: color-mix(in oklab, #7CC4D0 38%, var(--color-tinta));
+  --alba: #E8734A;
+  --alba-op: 0.15;
+  --niebla: #C4C8CC;
+  --niebla-op: 0.17;
+  --aguada-op: 0.1;
+}
+
+.con-indigo { --pig: var(--indigo); }
+
+/* ---- la cordillera ---- */
+.plano-1 { color: var(--plano-1); }
+.plano-2 { color: var(--plano-2); }
+.plano-3 { color: var(--plano-3); }
+.plano-4 { color: var(--plano-4); }
+/* La página del hospital: mismo paisaje, sin rosas ni naranjas. */
+.sin-rojo { --plano-1: var(--indigo); --plano-2: var(--indigo); --alba: var(--indigo); }
+
+/* La luz que asoma detrás de la cumbre. */
+.alba {
+  position: absolute;
+  left: 14%; right: 6%; top: -16%;
+  height: 100%;
+  background: radial-gradient(50% 50% at 50% 50%, var(--alba), transparent);
+  opacity: var(--alba-op);
+}
+/* Bancos de niebla: el doble de ancho y con el dibujo repetido, así el
+   recorrido se cierra sin salto. */
+.niebla {
+  position: absolute;
+  left: 0; bottom: 14%;
+  width: 200%; height: 40%;
+  opacity: var(--niebla-op);
+  background-image:
+    radial-gradient(24% 34% at 20% 56%, var(--niebla), transparent),
+    radial-gradient(30% 26% at 52% 42%, var(--niebla), transparent),
+    radial-gradient(20% 30% at 80% 62%, var(--niebla), transparent);
+  background-size: 50% 100%;
+}
+.niebla-2 { bottom: 0; height: 34%; }
+
+/* ---- la bandada ---- */
+/* Vuela en la franja de cielo que queda arriba del titular: por detrás del
+   texto se leía como manchas. */
+.aves { position: absolute; left: 40%; top: -26%; width: 11rem; height: 3.6rem; color: var(--color-tinta); opacity: 0.75; }
+@media (max-width: 59.99rem) { .aves { width: 8rem; height: 2.2rem; top: -27.5%; } }
+.ave { position: absolute; left: var(--x); top: var(--y); width: var(--t); }
+.ave svg { display: block; width: 100%; height: auto; }
+
+/* ---- la aguada: acuarela detrás de los títulos ---- */
+.aguada {
+  position: absolute;
+  z-index: -1;
+  left: -7.5rem; top: -8.5rem;
+  width: 23rem; aspect-ratio: 1;
+  color: var(--pig, transparent);
+  opacity: var(--aguada-op);
+  pointer-events: none;
+}
+.aguada svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.aguada svg:first-child { opacity: 0.55; }
+/* arriba de Proyectos termina el héroe: que no asome ahí */
+.cabeza-ancha .aguada { top: -4.5rem; }
+@media (max-width: 59.99rem) { .aguada, .cabeza-ancha .aguada { width: 15rem; left: -5rem; top: -3.5rem; } }
+
+/* ---- trazos y títulos ---- */
+.trazo { color: var(--pig, var(--color-tinta)); }
+
+/* ---- el agua al pie de la montaña ---- */
+.oleaje { position: absolute; left: 0; right: 0; bottom: -26px; height: 144px; z-index: -1; pointer-events: none; }
+.ola { position: absolute; left: 0; right: 0; bottom: calc(var(--f) * 26px); height: 76px; }
+.ola svg { position: absolute; left: -96px; top: 0; width: calc(100% + 192px); height: 100%; }
+.ola-fondo { fill: color-mix(in oklab, var(--indigo) var(--carga), var(--color-papel)); }
+.ola-linea { fill: none; stroke: color-mix(in oklab, var(--indigo) 75%, var(--color-papel)); stroke-width: 1.4; }
+
+@media (forced-colors: active) { .aguada, .oleaje { display: none !important; } }
+@media print { .aguada, .oleaje { display: none !important; } }

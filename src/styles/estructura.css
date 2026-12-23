@@ -1,0 +1,900 @@
+/* ===========================================================================
+   LA PÁGINA COMO ROLLO
+   Empieza y termina en la cordillera. En el medio, una lámina por proyecto
+   y tres secciones a dos columnas con el título siempre a la vista.
+   =========================================================================== */
+
+.documento { position: relative; }
+
+:root { --mascara-pincel: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 100' preserveAspectRatio='none'%3E%3Cpath d='M23.3 16.3L48 10.1L72.7 12.9L97.4 10.5L122.2 15.7L146.9 18.6L171.6 23.7L196.3 21.3L221.1 20.5L245.8 21.6L270.5 22.3L295.2 22.9L319.9 25.5L319.9 20L295.2 40L270.5 36.9L245.8 31L221.1 32.3L196.3 32.2L171.6 29.6L146.9 31.5L122.2 29.8L97.4 36.8L72.7 30.7L48 29.5L23.3 5.2ZM14.3 35.1L33.4 22.5L52.6 19.8L71.7 15.5L90.9 17.9L110.1 18.7L129.2 24.5L148.4 23.9L167.5 25.7L186.7 25.5L205.9 27.3L225 31.2L244.2 32L244.2 40.9L225 41.2L205.9 44.4L186.7 48L167.5 41.5L148.4 39.3L129.2 37.7L110.1 36L90.9 38.4L71.7 34.5L52.6 34.3L33.4 35.4L14.3 23.6ZM249.8 32.2L258.4 33.2L267 33.1L275.5 30.5L284.1 28.7L292.7 28.3L301.3 29.2L309.9 29.4L318.4 29.1L327 28.5L335.6 29.2L344.2 31.1L352.7 31.9L352.7 42.2L344.2 40.5L335.6 39.5L327 37.1L318.4 36.9L309.9 40.8L301.3 40.2L292.7 41.6L284.1 39.5L275.5 40.6L267 43.9L258.4 41.6L249.8 39.9ZM8.9 43.3L28.6 31.2L48.4 36.4L68.1 35.7L87.8 32.4L107.5 31.4L127.3 29.4L147 33.1L166.7 31.1L186.4 32.2L206.2 28.2L225.9 31.2L245.6 33.4L245.6 49.4L225.9 50.4L206.2 49.3L186.4 49.5L166.7 47.9L147 48.3L127.3 42.2L107.5 40.8L87.8 44L68.1 47.7L48.4 49.3L28.6 45.7L8.9 33ZM268.2 37.4L277.2 39.5L286.2 38.9L295.2 37.4L304.2 37.1L313.1 38L322.1 38.9L331.1 37.9L340.1 37.3L349.1 38.1L358.1 40L367 44.1L376 46.1L376 30.2L367 37L358.1 44.2L349.1 48.6L340.1 48L331.1 45.3L322.1 45.6L313.1 44.8L304.2 44.9L295.2 45.3L286.2 45.8L277.2 48.6L268.2 50.1ZM12.3 49.9L44.1 38.7L76 42.3L107.9 43.3L139.7 37.9L171.6 36.4L203.4 39.9L235.3 40.3L267.2 40.7L299 44.4L330.9 46.1L362.8 43.8L394.6 47.3L394.6 38.3L362.8 49.3L330.9 53.6L299 52.7L267.2 54.2L235.3 57.9L203.4 56.3L171.6 57.4L139.7 55.3L107.9 50.5L76 50.2L44.1 55.8L12.3 36.5ZM13.8 52.7L44.7 49.2L75.6 54.4L106.5 48.8L137.4 44.2L168.3 47.6L199.2 47.3L230.1 44.2L261 47.8L291.9 52.2L322.8 49.8L353.7 48.4L384.6 55.3L384.6 41.4L353.7 57.7L322.8 59.9L291.9 63.7L261 61.5L230.1 59.7L199.2 63.1L168.3 60.9L137.4 59.5L106.5 65.7L75.6 69.4L44.7 66.7L13.8 42.8ZM5.5 54.6L36.5 55.5L67.4 59.9L98.4 58.4L129.3 57.4L160.3 57.9L191.2 55.4L222.2 51.5L253.1 52.3L284.1 55.3L315 54.2L346 54.1L377 61.8L377 46.7L346 63.4L315 64.3L284.1 70.3L253.1 71.8L222.2 70.9L191.2 72.2L160.3 67.7L129.3 66.2L98.4 70.5L67.4 74L36.5 70.6L5.5 50.7ZM13.1 67L43.7 62.1L74.3 61.6L104.9 61.6L135.5 60.2L166.1 62.1L196.7 66.7L227.3 66L258 62.9L288.6 63.6L319.2 61.6L349.8 56.2L380.4 59.7L380.4 53.8L349.8 72.5L319.2 70.6L288.6 72.1L258 72.2L227.3 73.1L196.7 79.6L166.1 83.9L135.5 80.1L104.9 79.5L74.3 81.8L43.7 75.4L13.1 49.4ZM12.6 70.7L39 66.7L65.4 67.2L91.9 72.9L118.3 69.8L144.7 71.3L171.2 73.3L197.6 75.4L224 75.3L250.4 68L276.9 67.8L303.3 66.8L329.7 69.1L329.7 58.4L303.3 79.5L276.9 81L250.4 83.9L224 88.9L197.6 90.8L171.2 82.3L144.7 82.3L118.3 88L91.9 85.5L65.4 87.3L39 94.6L12.6 63ZM17.7 88.3L40.7 84L63.7 85.5L86.6 77.8L109.6 77.6L132.6 75.5L155.5 79.4L178.5 75.5L201.5 76.2L224.5 74.7L247.4 79.2L270.4 77.9L293.4 77.3L293.4 84.4L270.4 82.9L247.4 85.4L224.5 88.9L201.5 97.4L178.5 94.3L155.5 96.7L132.6 98.2L109.6 100.9L86.6 95L63.7 93L40.7 93.3L17.7 66ZM301 75.3L304.2 74.2L307.3 73.5L310.5 72.9L313.7 72.6L316.8 72.5L320 72.8L323.2 73.7L326.3 74.9L329.5 75.7L332.7 76.4L335.8 77.1L339 77.1L339 64.6L335.8 67.6L332.7 71.1L329.5 74.5L326.3 77.9L323.2 80.3L320 83L316.8 85.7L313.7 85.1L310.5 86.4L307.3 85.7L304.2 84.5L301 85.4Z'/%3E%3C/svg%3E"); }
+
+.contenedor {
+  max-width: var(--page);
+  margin: 0 auto;
+  padding-inline: clamp(1.25rem, 1rem + 2vw, 3rem);
+}
+
+/* ===========================================================================
+   CABECERA
+   =========================================================================== */
+
+.cabecera {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: color-mix(in oklab, var(--color-papel) 86%, transparent);
+  backdrop-filter: blur(12px) saturate(1.1);
+  border-bottom: 1px solid color-mix(in oklab, var(--color-piedra) 38%, transparent);
+}
+@supports not (backdrop-filter: blur(12px)) {
+  .cabecera { background: var(--color-papel); }
+}
+
+.cabecera-fila {
+  max-width: var(--page);
+  margin: 0 auto;
+  padding: 0.55rem clamp(1.25rem, 1rem + 2vw, 3rem);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-ma2);
+  min-height: 3.75rem;
+  position: relative;
+}
+
+.marca {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.05rem;
+  letter-spacing: -0.02em;
+  color: var(--color-tinta);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 44px;
+}
+.marca:focus-visible { color: var(--color-laca); }
+@media (hover: hover) { .marca:hover { color: var(--color-laca); } }
+
+/* El sello: un hanko bermellón con el torii. */
+.sello {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px; height: 32px;
+  background: var(--color-bermellon);
+  color: var(--color-on-bermellon);
+  flex: none;
+  border-radius: 3px;
+}
+.torii { display: block; }
+.hanko .torii { width: 68%; height: auto; }
+
+/* ---- nav de escritorio ---- */
+.nav { display: none; }
+@media (min-width: 52rem) {
+  .nav { display: flex; align-items: center; gap: 1.6rem; position: relative; }
+}
+
+.nav-enlace {
+  font-size: var(--text-meta);
+  font-weight: 500;
+  color: var(--color-muted);
+  text-decoration: none;
+  position: relative;
+  padding-block: 0.75rem;
+}
+@media (hover: hover) { .nav-enlace:hover { color: var(--color-tinta); } }
+.nav-enlace[aria-current="true"] { color: var(--color-tinta); }
+
+/* El subrayado de hover crece desde la izquierda. */
+.nav-enlace::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: 0.4rem;
+  height: 1px;
+  background: var(--color-tinta);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 280ms var(--ease-tinta);
+}
+@media (hover: hover) { .nav-enlace:hover::after { transform: scaleX(1); } }
+
+/* La marca de sección activa: 1 px escalado al ancho del enlace, la mueve
+   navActiva.ts con transform. Se desliza entre secciones: orienta. */
+.nav-marca {
+  position: absolute;
+  left: 0;
+  bottom: 0.3rem;
+  width: 1px;
+  height: 2px;
+  background: var(--color-bermellon);
+  transform-origin: left center;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ---- idioma y tema ---- */
+.cabecera-herramientas { display: flex; align-items: center; gap: 0.4rem; }
+@media (min-width: 52rem) {
+  .cabecera-herramientas {
+    padding-left: 1rem;
+    margin-left: -0.4rem;
+    border-left: 1px solid color-mix(in oklab, var(--color-piedra) 45%, transparent);
+  }
+}
+.herramienta {
+  justify-content: center;
+  gap: 0.35rem;
+  min-width: 44px;
+  padding: 0 0.6rem;
+  border: 1px solid color-mix(in oklab, var(--color-piedra) 55%, transparent);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--color-tinta);
+  font-family: var(--font-sans);
+  font-size: var(--text-ord);
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-decoration: none;
+  cursor: pointer;
+  transition: border-color 180ms ease, background-color 180ms ease, color 180ms ease;
+}
+@media (hover: hover) {
+  .herramienta:hover {
+    color: var(--color-tinta);
+    border-color: var(--color-bermellon);
+    background: color-mix(in oklab, var(--color-bermellon) 14%, transparent);
+  }
+}
+.herramienta-icono { flex: none; }
+.marca-nombre { white-space: nowrap; }
+
+/* En celulares angostos no entran nombre, idioma, tema y menú: queda el
+   sello como marca, y el nombre sigue ahí para lectores de pantalla. */
+@media (max-width: 25.99rem) {
+  .marca-nombre {
+    position: absolute;
+    width: 1px; height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  a.herramienta .herramienta-icono { display: none; }
+}
+
+/* El ícono dice a qué modo vas: luna en claro, sol en oscuro. Los dos están
+   en el SVG y se cruzan con rotación y escala. */
+.tema-sol, .tema-luna { transform-box: fill-box; transform-origin: center; }
+.tema-sol { opacity: 0; transform: rotate(-90deg) scale(0.5); }
+[aria-pressed="true"] .tema-sol { opacity: 1; transform: none; }
+[aria-pressed="true"] .tema-luna { opacity: 0; transform: rotate(90deg) scale(0.5); }
+
+/* ---- menú de celular ---- */
+.menu-movil { position: static; }
+@media (min-width: 52rem) { .menu-movil { display: none; } }
+
+.menu-boton {
+  list-style: none;
+  cursor: pointer;
+  gap: 0.6rem;
+  padding: 0 0.9rem;
+  border: 1px solid var(--color-bermellon);
+  background: var(--color-bermellon);
+  border-radius: 999px;
+  font-size: var(--text-meta);
+  font-weight: 500;
+  color: var(--color-on-bermellon);
+  user-select: none;
+}
+.menu-boton:focus-visible { outline-color: var(--color-tinta); }
+.menu-boton::-webkit-details-marker { display: none; }
+.menu-icono { display: inline-grid; gap: 4px; width: 16px; }
+.menu-icono i { display: block; height: 1.5px; background: currentColor; transition: transform 240ms var(--ease-tinta); }
+.menu-movil[open] .menu-icono i:first-child { transform: translateY(2.75px) rotate(45deg); }
+.menu-movil[open] .menu-icono i:last-child { transform: translateY(-2.75px) rotate(-45deg); }
+
+.menu-panel {
+  position: absolute;
+  top: 100%;
+  left: 0; right: 0;
+  background: var(--color-papel);
+  border-bottom: 1px solid color-mix(in oklab, var(--color-piedra) 50%, transparent);
+  box-shadow: 0 24px 40px -24px rgb(25 21 18 / 0.35);
+  padding: 0.5rem clamp(1.25rem, 1rem + 2vw, 3rem) 1rem;
+  display: grid;
+}
+.menu-enlace {
+  gap: 0.9rem;
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--color-tinta);
+  text-decoration: none;
+  padding-block: 0.55rem;
+  border-bottom: 1px solid color-mix(in oklab, var(--color-piedra) 30%, transparent);
+}
+.menu-enlace:last-child { border-bottom: 0; }
+.menu-num { font-family: var(--font-sans); font-size: var(--text-ord); color: var(--color-laca); letter-spacing: 0.12em; }
+
+/* ===========================================================================
+   HÉROE
+   =========================================================================== */
+
+/* ---- la cordillera: cuatro planos de tinta aguada con niebla ---- */
+.cordillera {
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 78%;
+  z-index: -1;
+  /* a lo ancho se recorta; a lo alto no, o las pantallas bajas cortan la cumbre */
+  overflow-x: clip;
+  overflow-y: visible;
+  pointer-events: none;
+  color: var(--color-tinta);
+}
+/* 30px de más por lado: el mouse los corre hasta 26 y no tiene que verse el borde. */
+.plano { position: absolute; left: -30px; bottom: -2%; width: calc(100% + 60px); height: 100%; overflow: visible; }
+.plano-papel { fill: var(--color-papel); }
+
+/* Héroe simple: páginas de proyecto y 404. */
+.heroe {
+  position: relative;
+  padding-block: clamp(2.5rem, 1.5rem + 6vw, 6rem) clamp(2rem, 1rem + 3vw, 3.5rem);
+  overflow: clip;
+  isolation: isolate;
+}
+.heroe .cordillera { opacity: 0.55; }
+
+/* El inicio de la portada. */
+.inicio {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  display: grid;
+  align-items: center;
+  padding-block: clamp(2rem, 5svh, 4rem) clamp(3.5rem, 11svh, 7.5rem);
+}
+@media (min-width: 60rem) { .inicio { min-height: min(calc(100svh - var(--altura-cabecera)), 60rem); } }
+.inicio-grid { width: 100%; display: grid; gap: 3rem 4rem; align-items: center; }
+@media (min-width: 60rem) { .inicio-grid { grid-template-columns: minmax(0, 1fr) auto; } }
+
+.firma { margin-bottom: 1.1rem; line-height: 1.4; color: var(--color-tinta-2); }
+.firma strong { display: block; font-family: var(--font-display); font-size: 1.35rem; line-height: 1.25; color: var(--color-tinta); }
+
+.firma span + span::before { content: " · "; }
+/* En celular va un renglón por dato, y el texto arranca debajo de los pájaros. */
+@media (max-width: 40rem) {
+  .firma span { display: block; }
+  .firma span + span::before { content: none; }
+  .inicio { padding-top: 3.7rem; }
+}
+
+.disponible {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: var(--text-meta);
+  font-weight: 500;
+  margin-bottom: var(--spacing-ma2);
+}
+.disponible .punto {
+  width: 9px; height: 9px;
+  border-radius: 50%;
+  background: var(--color-abierto); /* verde de «abierto»: el único estado de la página */
+  box-shadow: 0 0 0 4px color-mix(in oklab, var(--color-abierto) 22%, transparent);
+}
+
+.titular {
+  font-size: var(--text-hero);
+  max-width: 9em;
+  margin-bottom: 1.5rem;
+  line-height: 1.06;
+  letter-spacing: -0.03em;
+}
+.bajada {
+  font-size: var(--text-lead);
+  line-height: 1.6;
+  color: var(--color-tinta-2);
+  max-width: 48ch;
+  margin-bottom: 1.8rem;
+}
+
+/* ---- el ensō que se pinta y encierra los datos ---- */
+.enso-vivo {
+  position: relative;
+  width: min(35rem, 37vw, 68svh);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  color: var(--color-tinta);
+  margin-inline: auto;
+}
+@media (max-width: 59.99rem) { .enso-vivo { width: min(100%, 28rem); } }
+.enso-giro { position: absolute; inset: 0; }
+.enso-lienzo, .enso-fijo { position: absolute; inset: 0; width: 100%; height: 100%; }
+.enso-vivo.vivo .enso-fijo { display: none; }
+.enso-dentro { width: 62%; }
+.datos { display: grid; gap: clamp(0.45rem, 1.1svh, 0.9rem); text-align: center; }
+.datos dt { font-size: var(--text-ord); line-height: 1.3; color: var(--color-tinta-2); }
+.datos dd { font-size: clamp(0.875rem, 0.8rem + 0.25vw, 1.02rem); font-weight: 500; line-height: 1.35; text-wrap: balance; }
+/* En celular el círculo es chico: quedan los valores, que se entienden
+   solos, y los rótulos siguen para lectores de pantalla. */
+@media (max-width: 29.99rem) {
+  .datos { gap: 0.55rem; }
+  .datos > :last-child dd { max-width: 9em; margin-inline: auto; }
+  .datos dt { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
+
+/* El hanko: la firma. Se estampa cuando el trazo termina. */
+.hanko {
+  position: absolute;
+  right: 9%;
+  bottom: 8%;
+  display: grid;
+  place-items: center;
+  width: clamp(3rem, 11%, 4rem);
+  aspect-ratio: 1;
+  background: var(--color-bermellon);
+  color: var(--color-on-bermellon);
+  border-radius: 4px;
+  rotate: -5deg;
+}
+
+/* ===========================================================================
+   BOTONES
+   El relleno del hover entra como una capa que se desliza (transform), no
+   como un cambio de background: feedback claro y barato.
+   =========================================================================== */
+
+/* iOS 15 no conoce overflow: clip, y sin esto la página se iba de costado. */
+@supports not (overflow: clip) {
+  .heroe, .inicio, .seccion, .cierre { overflow: hidden; }
+  .tira, .cae, .letra { overflow: hidden; }
+}
+
+.acciones { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+
+.boton-cv, .boton-sec {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 1rem;
+  padding: 0 1.5rem;
+  text-decoration: none;
+  border-radius: 3px;
+  justify-content: center;
+  gap: 0.5rem;
+  transition: color 220ms ease, border-color 220ms ease, transform 160ms var(--ease-tinta);
+}
+/* El relleno del hover es una PINCELADA que barre el botón: una máscara con
+   forma de trazo seco, que entra con transform. */
+.boton-cv::before, .boton-sec::before {
+  content: "";
+  position: absolute;
+  inset: -30% -14%;
+  z-index: -1;
+  -webkit-mask: var(--mascara-pincel) center / 100% 100% no-repeat;
+  mask: var(--mascara-pincel) center / 100% 100% no-repeat;
+  transform: translateX(-108%);
+  transition: transform 460ms var(--ease-tinta);
+}
+/* El hover va siempre adentro de (hover: hover): en una pantalla táctil queda
+   pegado después de tocar, y el botón se veía pintado a medias. */
+.boton-cv:focus-visible::before, .boton-sec:focus-visible::before { transform: none; }
+@media (hover: hover) { .boton-cv:hover::before, .boton-sec:hover::before { transform: none; } }
+.boton-cv:active, .boton-sec:active { transform: scale(0.97); }
+
+/* Primario: bermellón, y la pincelada de laca honda encima (5,75 con papel). */
+.boton-cv {
+  background: var(--color-bermellon);
+  color: var(--color-on-bermellon);
+  border: 1px solid var(--color-bermellon);
+  box-shadow: 0 10px 24px -14px color-mix(in oklab, var(--color-bermellon) 90%, transparent);
+}
+.boton-cv::before { background: var(--color-laca-fuerte); }
+.boton-cv:focus-visible { color: var(--color-papel); border-color: var(--color-laca-fuerte); }
+@media (hover: hover) { .boton-cv:hover { color: var(--color-papel); border-color: var(--color-laca-fuerte); } }
+.boton-cv:focus-visible { outline-color: var(--color-tinta); }
+
+/* Secundario: contorno de laca, y al pasar una pincelada bermellón con el
+   texto en tinta (6,03). */
+.boton-sec {
+  background: color-mix(in oklab, var(--color-bermellon) 8%, transparent);
+  color: var(--color-tinta);
+  border: 1.5px solid var(--color-laca);
+}
+.boton-sec::before { background: var(--color-bermellon); }
+.boton-sec:focus-visible { color: #191512; border-color: var(--color-bermellon); }
+@media (hover: hover) { .boton-sec:hover { color: #191512; border-color: var(--color-bermellon); } }
+
+/* ===========================================================================
+   SECCIONES
+   =========================================================================== */
+
+.seccion {
+  position: relative;
+  padding-block: clamp(4rem, 2.5rem + 6vw, 7.5rem);
+  overflow: clip;
+  isolation: isolate;
+}
+.seccion-tono { background: var(--color-papel-2); }
+
+.seccion-titulo { font-size: var(--text-h2); line-height: 1.05; }
+.seccion-bajada { color: var(--color-tinta-2); max-width: 36ch; }
+.trazo { color: var(--color-tinta); height: clamp(11px, 0.6rem + 0.3vw, 16px); }
+
+/* Proyectos: el título arriba, porque las láminas usan todo el ancho. */
+.cabeza-ancha { display: grid; gap: 0.8rem 3rem; margin-bottom: var(--spacing-ma3); }
+.cabeza-ancha .trazo { width: min(100%, 22rem); }
+@media (min-width: 60rem) {
+  .cabeza-ancha { grid-template-columns: auto 1fr; align-items: end; }
+  .cabeza-ancha .trazo { grid-column: 1; grid-row: 2; width: 100%; }
+  .cabeza-ancha .seccion-bajada { justify-self: end; }
+}
+
+/* El resto: título fijo a la izquierda, contenido a la derecha. */
+.fila { display: grid; gap: var(--spacing-ma3); }
+.fila-cabeza, .cabeza-ancha { position: relative; isolation: isolate; }
+.fila-cabeza { display: grid; gap: 0.9rem; align-content: start; }
+.fila-cabeza .trazo { width: 11rem; }
+@media (min-width: 60rem) {
+  .fila { grid-template-columns: minmax(0, 21rem) minmax(0, 1fr); gap: var(--spacing-ma5); }
+  .fila-cabeza { position: sticky; top: calc(var(--altura-cabecera) + 3rem); align-self: start; }
+  /* el overflow de la sección anularía el sticky */
+  .seccion:has(> .fila) { overflow: visible; }
+}
+
+/* ===========================================================================
+   PROYECTOS
+   =========================================================================== */
+
+.obra-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 1.1rem;
+  font-size: var(--text-meta);
+  color: var(--color-muted);
+}
+
+/* El estado es texto con un punto, nunca un chip de color. */
+.estado { display: inline-flex; align-items: center; gap: 0.45rem; color: var(--color-tinta); font-weight: 500; }
+.estado::before {
+  content: "";
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  flex: none;
+}
+
+/* Bloques del caso en la página de proyecto. */
+.caso { display: grid; border-top: 1px solid color-mix(in oklab, var(--color-piedra) 40%, transparent); }
+.caso-bloque {
+  display: grid;
+  gap: 0.3rem 1.5rem;
+  padding-block: 1.3rem;
+  border-bottom: 1px solid color-mix(in oklab, var(--color-piedra) 40%, transparent);
+}
+@media (min-width: 40rem) { .caso-bloque { grid-template-columns: 9.5rem 1fr; } }
+.caso dt { font-family: var(--font-display); font-weight: 700; font-size: 1.15rem; }
+.caso dd { color: var(--color-tinta-2); line-height: 1.65; }
+.caso-lista { display: grid; gap: 0.35rem; }
+.caso-lista li { position: relative; padding-left: 1.1rem; }
+.caso-lista li::before { content: ""; position: absolute; left: 0; top: 0.62em; width: 0.45rem; height: 0.4rem; border-radius: 58% 42% 48% 52% / 55% 48% 52% 45%; background: var(--color-tinta); }
+
+.obra-nota { font-size: var(--text-meta); color: var(--color-muted); }
+
+/* ---- diagrama de flujo: vertical; de corrido en la página del proyecto ---- */
+.diagrama { margin: 0; }
+.diagrama-rotulo { font-size: var(--text-meta); color: var(--color-muted); margin-bottom: 0.9rem; }
+.diagrama-pasos { --hueco: 1.4rem; display: grid; gap: var(--hueco); }
+.paso {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: 0.25rem;
+  background: var(--color-papel);
+  border: 1.5px solid var(--color-tinta);
+  border-radius: 3px;
+  padding: 1rem 1.15rem 1.15rem;
+}
+.paso-num { font-family: var(--font-display); font-weight: 700; font-size: 1rem; color: var(--color-muted); }
+.paso-titulo { font-family: var(--font-display); font-weight: 700; font-size: 1.35rem; line-height: 1.2; }
+.paso-texto { font-size: 0.95rem; color: var(--color-tinta-2); line-height: 1.5; }
+.paso-flecha {
+  position: absolute;
+  left: 1.7rem;
+  top: 100%;
+  width: 2px;
+  height: var(--hueco);
+  background: var(--color-tinta);
+  transform-origin: top center;
+}
+.paso-flecha::after {
+  content: "";
+  position: absolute;
+  left: -3px; bottom: 1px;
+  width: 7px; height: 7px;
+  border-right: 2px solid var(--color-tinta);
+  border-bottom: 2px solid var(--color-tinta);
+  transform: rotate(45deg);
+}
+@media (min-width: 60rem) {
+  .diagrama-ancho .diagrama-pasos { --hueco: 2.4rem; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .diagrama-ancho .paso-flecha { left: 100%; top: 50%; width: var(--hueco); height: 2px; transform-origin: left center; }
+  .diagrama-ancho .paso-flecha::after { left: auto; right: 2px; bottom: -3px; transform: rotate(-45deg); }
+}
+
+/* ---- esquema de landing ---- */
+.esquema { margin: 0; }
+.esquema-ventana {
+  background: var(--color-papel);
+  border: 1px solid color-mix(in oklab, var(--color-piedra) 70%, transparent);
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 30px 60px -40px rgb(25 21 18 / 0.55);
+  transition: transform 420ms var(--ease-tinta);
+}
+.esq-barra {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0.6rem 0.8rem;
+  background: var(--color-papel-3);
+  border-bottom: 1px solid color-mix(in oklab, var(--color-piedra) 50%, transparent);
+}
+.esq-barra i { width: 9px; height: 9px; border-radius: 50%; background: color-mix(in oklab, var(--color-piedra) 70%, transparent); }
+.esq-barra span { margin-left: 0.6rem; height: 14px; flex: 1; max-width: 60%; border-radius: 999px; background: var(--color-papel); }
+.esq-cuerpo { padding: 1.2rem; display: grid; gap: 1rem; }
+.esq-heroe {
+  display: grid;
+  gap: 0.5rem;
+  padding: 1.1rem;
+  border-radius: 4px;
+  background: var(--color-papel-2);
+}
+.esq-linea { display: block; height: 10px; border-radius: 2px; background: var(--color-tinta); opacity: 0.8; }
+.esq-linea.larga { width: 72%; height: 14px; }
+.esq-linea.media { width: 48%; opacity: 0.35; }
+.esq-boton { display: block; width: 6.5rem; height: 24px; border-radius: 3px; background: var(--color-bermellon); margin-top: 0.3rem; }
+.esq-grilla, .esq-feed { display: grid; gap: 0.6rem; }
+.esq-grilla { grid-template-columns: repeat(3, 1fr); }
+.esq-grilla span { aspect-ratio: 4 / 3; border-radius: 3px; background: var(--color-papel-3); transition: transform 420ms var(--ease-tinta); }
+.esq-feed { grid-template-columns: repeat(4, 1fr); }
+.esq-feed span { aspect-ratio: 1; border-radius: 3px; border: 1px dashed color-mix(in oklab, var(--color-piedra) 80%, transparent); }
+.esquema-pie { display: grid; gap: 0.15rem; margin-top: 0.85rem; font-size: var(--text-meta); color: var(--color-muted); }
+.esquema-pie strong { font-family: var(--font-display); color: var(--color-tinta-2); font-size: 0.95rem; }
+
+/* ===========================================================================
+   CHIPS Y HERRAMIENTAS
+   =========================================================================== */
+
+.chips { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: var(--text-meta);
+  font-weight: 500;
+  color: var(--color-tinta);
+  background: color-mix(in oklab, var(--color-papel) 80%, transparent);
+  border: 1px solid color-mix(in oklab, var(--color-piedra) 60%, transparent);
+  border-radius: 3px;
+  padding: 0.3rem 0.75rem 0.3rem 0.65rem;
+}
+.icono-tec { flex: none; opacity: 0.85; }
+
+/* ===========================================================================
+   SOBRE MÍ
+   =========================================================================== */
+
+.lema {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.7rem, 1.1rem + 2.5vw, 3.2rem);
+  line-height: 1.2;
+  text-wrap: balance;
+  letter-spacing: -0.02em;
+  margin-bottom: var(--spacing-ma3);
+}
+.prosa { display: grid; gap: var(--spacing-ma2); max-width: var(--measure); }
+.prosa p { color: var(--color-tinta-2); }
+
+.cifras {
+  display: grid;
+  gap: 2rem 1.5rem;
+  margin-block: var(--spacing-ma4);
+  padding-block: 2rem;
+  border-block: 1px solid color-mix(in oklab, var(--color-piedra) 55%, transparent);
+}
+.cifra { display: grid; gap: 0.5rem; align-content: start; }
+.cifra-valor { font-family: var(--font-display); font-weight: 700; font-size: clamp(3.2rem, 2.2rem + 3.4vw, 5.4rem); line-height: 1; letter-spacing: -0.03em; }
+/* La tira de dígitos: el valor final está en su lugar y los anteriores
+   cuelgan abajo, fuera de la ventana. */
+.tira-fila { display: inline-flex; }
+.tira { display: block; height: 1.12em; line-height: 1.12; overflow: clip; }
+.tira-fila > span:not(.tira) { line-height: 1.12; }
+.tira > span { display: block; position: relative; }
+.tira > span::before { content: attr(data-previos); position: absolute; left: 0; top: 100%; white-space: pre; }
+.cifra-texto { font-size: 0.95rem; color: var(--color-tinta-2); line-height: 1.45; }
+
+/* Palabras que caen desde arriba de su renglón (ver Cae.astro). */
+.cae { display: inline-block; overflow: clip; vertical-align: bottom; padding-bottom: 0.16em; margin-bottom: -0.16em; }
+.cae > span { display: inline-block; }
+.lema .cae { overflow: visible; }
+
+.seccion:has(> .brochazo) { overflow: visible; }
+/* El borde pintado de la sección: papel de esta sección sobre la anterior. */
+.brochazo {
+  position: absolute;
+  z-index: -1;
+  left: 0; right: 0;
+  bottom: calc(100% - 2.2rem);
+  height: clamp(4.5rem, 3rem + 5vw, 8.5rem);
+  color: var(--color-papel-2);
+}
+
+/* ===========================================================================
+   CONTACTO — la cordillera otra vez, la pregunta y el correo
+   =========================================================================== */
+
+.cierre {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  padding-block: clamp(5rem, 3rem + 7vw, 9rem) clamp(12rem, 8rem + 16vw, 24rem);
+}
+.cierre .cordillera { height: 62%; }
+.cierre-titulo {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(2.3rem, 1.4rem + 3.1vw, 4.2rem);
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  max-width: 17ch;
+  text-wrap: balance;
+}
+.cierre-bajada { margin-block: 1.1rem 2.2rem; font-size: clamp(1.1rem, 1rem + 0.45vw, 1.35rem); line-height: 1.5; color: var(--color-tinta-2); }
+.cierre-correo {
+  position: relative;
+  display: inline-block;
+  max-width: 100%;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.45rem, 1.2rem + 1.1vw, 2.1rem);
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  color: var(--color-tinta);
+  text-decoration: none;
+}
+.letras { display: block; white-space: nowrap; }
+.letra { display: inline-block; overflow: clip; vertical-align: bottom; padding-block: 0.06em 0.12em; }
+.letra > span { display: inline-block; }
+.cierre-correo:hover, .cierre-correo:focus-visible { color: var(--color-tinta); }
+.cierre-trazo { width: 100%; height: clamp(8px, 0.4rem + 0.3vw, 11px); color: var(--color-bermellon); }
+.cierre-acciones { margin-top: 1.8rem; }
+.cierre .boton-sec { background: color-mix(in oklab, var(--color-bermellon) 8%, var(--color-papel)); }
+
+/* ===========================================================================
+   PIE
+   =========================================================================== */
+
+.pie {
+  background: #110E0C;
+  color: #B3AA9C;
+  font-size: var(--text-meta);
+  padding-block: var(--spacing-ma3);
+}
+.pie a { color: #F0A07E; }
+.pie :focus-visible { box-shadow: 0 0 0 2px #110E0C; }
+.pie-fila {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem var(--spacing-ma3);
+  justify-content: space-between;
+  align-items: center;
+}
+.credito { font-size: 0.78rem; line-height: 1.6; max-width: 52ch; }
+.subir { gap: 0.4rem; text-decoration: none; }
+.pausar { background: none; border: 0; padding: 0; font: inherit; color: #F0A07E; cursor: pointer; }
+.pausar[hidden] { display: none; }
+
+/* --- barra de progreso de lectura: una pincelada bermellón --- */
+.progreso-riel {
+  height: 5px;
+  position: relative;
+  overflow: clip;
+}
+.progreso-riel .progreso {
+  position: absolute;
+  inset: 0;
+  color: var(--color-bermellon);
+}
+
+/* El titular por palabras. El padding de abajo deja lugar a los descendentes
+   (la «p» de «posición» se cortaba) y el margen negativo lo compensa. */
+.titular .palabra {
+  display: inline-block;
+  overflow: clip;
+  vertical-align: bottom;
+  padding-bottom: 0.14em;
+  margin-bottom: -0.14em;
+}
+.titular .palabra.pintado { color: var(--color-laca); }
+
+/* La carta: la cita grande y la hoja al lado, como apoyada en la mesa. */
+.carta { display: grid; gap: var(--spacing-ma3) var(--spacing-ma4); align-items: center; }
+@media (min-width: 60rem) { .carta { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); } }
+.carta-cita { margin: 0; }
+.carta-cita .lema { font-size: clamp(1.4rem, 1rem + 1.5vw, 2.1rem); line-height: 1.3; margin-bottom: 1.2rem; }
+.carta-cita footer { color: var(--color-muted); }
+.carta-hoja { margin: 0; }
+.carta-hoja img { display: block; width: 100%; height: auto; border-radius: 4px; box-shadow: 0 24px 50px -24px rgb(0 0 0 / 0.6); }
+.carta-hoja figcaption { margin-top: 0.8rem; font-size: var(--text-meta); color: var(--color-muted); }
+
+/* 404 */
+.error-cuerpo { min-height: 70vh; display: grid; align-content: center; gap: var(--spacing-ma2); padding-block: var(--spacing-ma5); }
+
+/* ===========================================================================
+   TINTA: pinceladas
+   =========================================================================== */
+
+.pincel { display: block; overflow: clip; }
+.pincel-ventana { display: block; width: 100%; height: 100%; }
+.pincel-pigmento { display: block; width: 100%; height: 100%; }
+
+/* La pincelada bermellón bajo el titular. */
+.pincel-titular {
+  width: min(100%, 24rem);
+  height: clamp(12px, 0.5rem + 0.8vw, 20px);
+  margin: -0.9rem 0 var(--spacing-ma3);
+  color: var(--color-bermellon);
+}
+
+@media (forced-colors: active) {
+  .cordillera, .enso-lienzo, .pincel, .sakura { display: none !important; }
+}
+@media print {
+  .cordillera, .enso-lienzo, .sakura { display: none !important; }
+}
+
+/* ===========================================================================
+   TARJETAS DE PROYECTO
+   =========================================================================== */
+
+/* Grilla con ritmo: ancha-angosta y después angosta-ancha, para que no sean
+   todas iguales aunque se sumen proyectos. */
+.tarjetas { display: grid; gap: 1.75rem; margin-top: var(--spacing-ma4); }
+@media (min-width: 52rem) {
+  .tarjetas { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+  .tarjeta { grid-column: span 5; }
+  .tarjeta:nth-child(4n+1), .tarjeta:nth-child(4n+4) { grid-column: span 7; }
+}
+
+.tarjeta {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: var(--color-superficie);
+  border: 1px solid color-mix(in oklab, var(--color-piedra) 45%, transparent);
+  border-radius: 4px;
+  overflow: hidden;
+  transition: border-color 220ms ease, transform 320ms var(--ease-tinta);
+}
+.tarjeta:has(:focus-visible) { border-color: var(--color-bermellon); }
+@media (hover: hover) { .tarjeta:hover { border-color: var(--color-bermellon); } }
+
+.tarjeta-visual { height: clamp(14rem, 9rem + 16vw, 24rem); overflow: hidden; background: var(--color-papel-2); }
+.tarjeta-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+  transition: transform 700ms var(--ease-tinta);
+}
+/* Sin captura, el esquema ocupa el marco sin su pie (lo dice la tarjeta). */
+.tarjeta-visual .esquema { height: 100%; padding: 1.6rem 1.6rem 0; }
+.tarjeta-visual .esquema-pie { display: none; }
+
+.tarjeta-cuerpo { display: flex; flex-direction: column; gap: 0.75rem; padding: 1.5rem 1.6rem 1.6rem; flex: 1; }
+.tarjeta-meta { display: flex; flex-wrap: wrap; gap: 0.4rem 1rem; font-size: var(--text-meta); color: var(--color-muted); }
+.tarjeta-categoria { color: var(--color-laca); font-weight: 500; }
+.tarjeta-titulo { font-size: clamp(1.45rem, 1.2rem + 0.9vw, 2rem); }
+.tarjeta-enlace { color: var(--color-tinta); text-decoration: none; }
+.tarjeta-enlace:hover { color: var(--color-tinta); }
+/* Todo el rectángulo es el blanco del clic, pero el enlace es uno solo. */
+.tarjeta-enlace::after { content: ""; position: absolute; inset: 0; z-index: 1; }
+.tarjeta-enlace:focus-visible { outline: none; box-shadow: none; }
+.tarjeta:has(.tarjeta-enlace:focus-visible) { outline: 2px solid var(--color-laca); outline-offset: 3px; }
+.tarjeta-resumen { color: var(--color-tinta-2); max-width: 60ch; }
+.tarjeta-ir { margin-top: auto; padding-top: 0.5rem; font-weight: 500; color: var(--color-laca); }
+.tarjeta-flecha { display: inline-block; transition: transform 260ms var(--ease-tinta); }
+.chip-resto { color: var(--color-muted); }
+
+/* La tarjeta del Notti en «Otros proyectos»: los pasos del diagrama en vez
+   de una captura, y sin rojo (regla del hospital). */
+.tarjeta-sobria:has(:focus-visible) { border-color: var(--color-tinta); }
+@media (hover: hover) { .tarjeta-sobria:hover { border-color: var(--color-tinta); } }
+.tarjeta-sobria .tarjeta-categoria, .tarjeta-sobria .tarjeta-ir { color: var(--color-tinta); }
+.mini-flujo { height: 100%; display: grid; align-content: center; gap: 0.7rem; padding: 1.5rem; }
+.mini-flujo span {
+  font-family: var(--font-display);
+  font-weight: 700;
+  border: 1.5px solid var(--color-tinta);
+  border-radius: 3px;
+  padding: 0.35rem 0.9rem;
+  width: 52%;
+}
+.mini-flujo span:nth-child(2) { margin-left: 16%; }
+.mini-flujo span:nth-child(3) { margin-left: 32%; }
+.mini-flujo span:nth-child(4) { margin-left: 48%; }
+
+/* Página del Notti: el trazo del título también va en tinta. */
+.sin-rojo .pincel-titular { color: var(--color-tinta); }
+
+/* Enlace al caso completo del Notti: tinta con subrayado grueso, NUNCA rojo. */
+.subrayado { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.3em; }
+.flecha { display: inline-block; }
+.enlace-caso { gap: 0.4rem; color: var(--color-tinta); font-weight: 500; font-size: 1.05rem; text-decoration: none; }
+.enlace-caso:hover, .enlace-caso:focus-visible { color: var(--color-tinta); }
+
+/* ===========================================================================
+   PÁGINA DE PROYECTO
+   =========================================================================== */
+
+.detalle-heroe { padding-bottom: var(--spacing-ma3); }
+.volver {
+  gap: 0.45rem;
+  margin-bottom: var(--spacing-ma3);
+  font-size: var(--text-meta);
+  font-weight: 500;
+  color: var(--color-tinta-2);
+  text-decoration: none;
+}
+.volver:hover { color: var(--color-tinta); }
+.detalle-meta { margin-bottom: var(--spacing-ma2); }
+.detalle-titulo { font-size: clamp(2.5rem, 1.3rem + 4.8vw, 5rem); max-width: 20ch; margin-bottom: var(--spacing-ma3); line-height: 1.05; }
+
+.detalle-visual { margin-top: var(--spacing-ma2); }
+.detalle-portada {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  border: 1px solid color-mix(in oklab, var(--color-piedra) 50%, transparent);
+  box-shadow: 0 40px 80px -50px rgb(0 0 0 / 0.6);
+}
+
+.detalle-cuerpo { padding-top: var(--spacing-ma4); }
+.detalle-grid { display: grid; gap: var(--spacing-ma4); }
+@media (min-width: 60rem) { .detalle-grid { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); align-items: start; } }
+.caso-detalle { margin-top: 0; }
+.caso-detalle dd { max-width: 62ch; }
+.detalle-prosa { margin-top: var(--spacing-ma3); }
+.detalle-ficha {
+  background: var(--color-superficie);
+  border: 1px solid color-mix(in oklab, var(--color-piedra) 45%, transparent);
+  border-radius: 4px;
+  padding: clamp(1.25rem, 1rem + 1vw, 2rem);
+  position: sticky; top: calc(var(--altura-cabecera) + 1.5rem); display: grid; gap: 1.2rem; }
+.ficha { display: grid; gap: 1.1rem; font-size: var(--text-meta); }
+.ficha-fila { display: grid; }
+.ficha dt { color: var(--color-muted); }
+.ficha dd { font-weight: 500; }
+.ficha-apilada { grid-template-columns: 1fr; gap: 0.35rem; }
+
+.galeria { display: grid; gap: 2rem 1.75rem; align-items: start; }
+@media (min-width: 60rem) { .galeria { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.galeria-pieza { margin: 0; display: grid; gap: 0.7rem; }
+.galeria-img { display: block; width: 100%; height: auto; }
+.galeria-marco {
+  overflow: clip;
+  border-radius: 6px;
+  border: 1px solid color-mix(in oklab, var(--color-piedra) 50%, transparent);
+}
+.galeria-pieza figcaption { font-size: var(--text-meta); color: var(--color-muted); max-width: 60ch; }

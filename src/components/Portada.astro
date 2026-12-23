@@ -1,0 +1,298 @@
+---
+import { getCollection, getEntry } from 'astro:content';
+import Layout from '../layouts/Layout.astro';
+import Cordillera from './fondo/Cordillera.astro';
+import Sakura from './fondo/Sakura.astro';
+import Cabecera from './layout/Cabecera.astro';
+import Pie from './layout/Pie.astro';
+import Herramientas from './ui/Herramientas.astro';
+import BotonCv from './ui/BotonCv.astro';
+import Cae from './ui/Cae.astro';
+import Torii from './ui/Torii.astro';
+import Cifra from './ui/Cifra.astro';
+import Pincelada from './tinta/Pincelada.astro';
+import EnsoVivo from './tinta/EnsoVivo.astro';
+import Metodo from './Metodo.astro';
+import Vitrina from './Vitrina.astro';
+import Camino from './Camino.astro';
+import Aguada from './fondo/Aguada.astro';
+import Oleaje from './fondo/Oleaje.astro';
+import { hayCv } from '../lib/cv';
+
+
+/* La misma portada sirve los dos idiomas: cambia de dónde sale el texto,
+   nunca el diseño. Español en src/content/*.yaml, inglés en *.en.yaml y en
+   src/content/proyectos/en/. */
+interface Props {
+  idioma: 'es' | 'en';
+}
+const { idioma } = Astro.props;
+const en = idioma === 'en';
+
+/* Si falta una entrada, mejor un error que diga cuál y dónde que un
+   «Cannot read properties of undefined». El caso típico: `npm run dev`
+   quedó con el contenido viejo en caché después de cambiar el schema. */
+const falta = (coleccion: string, id: string): never => {
+  throw new Error(
+    `Falta la entrada «${id}» en src/content/${coleccion}.yaml, o no pasó la validación del schema. ` +
+      'Si estás en `npm run dev`, frená el servidor y volvé a arrancarlo.'
+  );
+};
+
+const idEntrada = en ? 'en' : 'general';
+const sitio = (await getEntry('sitio', idEntrada))?.data ?? falta('sitio', idEntrada);
+const perfil = (await getEntry('perfil', idEntrada))?.data ?? falta('perfil', idEntrada);
+
+const proyectos = (await getCollection('proyectos', (p) => p.data.idioma === idioma)).sort(
+  (a, b) => a.data.orden - b.data.orden
+);
+
+const experiencia = (await getCollection(en ? 'experienciaEn' : 'experiencia')).sort((a, b) =>
+  /* del más viejo al más nuevo: es un camino */
+  a.data.desde.localeCompare(b.data.desde)
+);
+const herramientas = (await getCollection(en ? 'herramientasEn' : 'herramientas')).sort(
+  (a, b) => a.data.orden - b.data.orden
+);
+const enlaces = (await getCollection(en ? 'enlacesEn' : 'enlaces'))
+  .sort((a, b) => a.data.orden - b.data.orden)
+  .map((e) => e.data);
+const correo = enlaces.find((e) => e.tipo === 'correo')!;
+
+/* El acento entra en una sola parte del titular. Se arma acá y no con un
+   split frágil en el markup; el texto resaltado sale de perfil.yaml. */
+const escapar = (t: string) =>
+  t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+/* El titular se arma palabra por palabra para que cada una pueda subir desde
+   atrás de su propio renglón. Cada palabra es un .palabra con overflow:clip
+   y un <span> adentro que es lo que se mueve: eso da el efecto de máscara.
+   El retardo se escribe como custom property, así la cascada no necesita
+   veinte reglas nth-child.
+   El resaltado sigue saliendo de perfil.yaml, no de un split frágil acá. */
+const corte = perfil.titular.indexOf(perfil.titularResalte);
+const tramos =
+  corte === -1
+    ? [{ texto: perfil.titular, pintado: false }]
+    : [
+        { texto: perfil.titular.slice(0, corte), pintado: false },
+        { texto: perfil.titularResalte, pintado: true },
+        { texto: perfil.titular.slice(corte + perfil.titularResalte.length), pintado: false },
+      ];
+
+let n = 0;
+const titularHtml = tramos
+  .filter((t) => t.texto.length > 0)
+  .map((tramo) =>
+    tramo.texto
+      .split(/(\s+)/)
+      .map((trozo) => {
+        if (!trozo.trim()) return trozo;
+        /* techo de 14 palabras: pasada esa palabra el retardo se congela, o
+           un titular largo terminaría de entrar varios segundos tarde */
+        const demora = Math.min(n++, 14) * 52 + 180;
+        const clase = tramo.pintado ? 'palabra pintado' : 'palabra';
+        return `<span class="${clase}" style="--demora:${demora}ms"><span>${escapar(trozo)}</span></span>`;
+      })
+      .join('')
+  )
+  .join('');
+
+const secciones = [
+  { id: 'proyectos', num: '01', titulo: sitio.secciones.proyectos },
+  { id: 'sobre-mi', num: '02', titulo: sitio.secciones.sobreMi },
+  { id: 'experiencia', num: '03', titulo: sitio.secciones.experiencia },
+  { id: 'herramientas', num: '04', titulo: sitio.secciones.herramientas },
+  { id: 'contacto', num: '05', titulo: sitio.secciones.contacto },
+];
+
+---
+
+<Layout titulo={sitio.titulo} descripcion={sitio.descripcion} idioma={idioma}>
+  <a href="#contenido" class="salto-contenido">{sitio.saltoContenido}</a>
+
+  <Sakura />
+  <Cabecera sitio={sitio} secciones={secciones} />
+
+  <main id="contenido" class="documento" tabindex="-1">
+
+    {/* ---------- HÉROE ----------
+        La cordillera en tinta, qué busco a la izquierda y, dentro de un ensō
+        que se pinta al cargar, los datos que RRHH copia al legajo. */}
+    <section id="inicio" class="inicio" aria-label={sitio.rotuloInicio}>
+      <Cordillera id="i" aves />
+      <div class="contenedor inicio-grid">
+        <div>
+          <p class="firma entra entra-1"><strong>{sitio.nombre}</strong> {sitio.heroePerfil.split(' · ').map((t: string) => <span>{t}</span>)}</p>
+          <h1 class="titular" set:html={titularHtml} />
+          <p class="bajada entra entra-3">{perfil.pruebaDestacada}</p>
+          <p class="disponible entra entra-3"><span class="punto" aria-hidden="true"></span>{sitio.heroeEstado}</p>
+          <div class="acciones entra entra-4">
+            <BotonCv rotulo={sitio.botonCv} />
+            <a href={correo.href} class:list={[hayCv ? 'boton-sec' : 'boton-cv', 'toque']}>
+              {sitio.botonEscribime}
+            </a>
+          </div>
+        </div>
+        <EnsoVivo>
+          <dl class="datos">
+            {perfil.ficha.map((d: { etiqueta: string; valor: string }) => (
+              <div>
+                <dt>{d.etiqueta}</dt>
+                <dd>{d.valor}</dd>
+              </div>
+            ))}
+          </dl>
+          <span class="hanko" aria-hidden="true"><Torii /></span>
+        </EnsoVivo>
+      </div>
+    </section>
+
+    {/* ---------- 01 PROYECTOS ---------- */}
+    <section id="proyectos" class="seccion con-indigo">
+      <div class="contenedor">
+        <Vitrina idioma={idioma} proyectos={proyectos.filter((p) => p.data.enPortada)} sitio={sitio}>
+          <div class="cabeza-ancha">
+            <Aguada semilla={5} />
+            <h2 class="seccion-titulo"><Cae texto={secciones[0].titulo} /></h2>
+            <Pincelada semilla={7} clase="trazo" />
+          </div>
+        </Vitrina>
+      </div>
+    </section>
+
+    {/* De acá para abajo, dos columnas: el título queda a la vista a la
+        izquierda mientras el contenido corre. */}
+
+    {/* ---------- 02 SOBRE MÍ ---------- */}
+    <section id="sobre-mi" class="seccion con-indigo">
+      {/* La sección se queda fija mientras corre el recorrido: el scroll pasa
+          los cuatro pasos (metodo.css, metodo.ts). */}
+      <div class="recorrido recorrido-ancho">
+      <div class="contenedor sobre">
+        <div class="sobre-texto">
+          <div class="fila-cabeza">
+            <Aguada semilla={9} />
+            <h2 class="seccion-titulo"><Cae texto={secciones[1].titulo} /></h2>
+            <Pincelada semilla={13} clase="trazo" />
+          </div>
+          {/* La frase se entinta palabra por palabra mientras la leés. */}
+          <p class="lema"><Cae texto={perfil.lema} /></p>
+          <ul class="cifras" aria-label={sitio.rotuloCifras}>
+            {perfil.cifras.map((c: { valor: string; texto: string }) => (
+              <li class="cifra">
+                <Cifra valor={c.valor} />
+                <span class="cifra-texto">{c.texto}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div class="recorrido recorrido-angosto">
+          <Metodo rotulo={sitio.rotuloProceso} proceso={perfil.proceso} escena={perfil.escena} />
+        </div>
+      </div>
+      </div>
+    </section>
+
+    {/* ---------- 03 EXPERIENCIA ---------- */}
+    <section id="experiencia" class="seccion seccion-tono con-indigo">
+      {/* El borde de la sección es un brochazo que cruza la pantalla. */}
+      <Pincelada semilla={63} seco={0.35} cerdas={18} puntos={16} clase="brochazo" />
+      <div class="pista-camino">
+      <div class="camino-fijo">
+        <div class="contenedor cabeza-ancha">
+          <Aguada semilla={14} />
+          <h2 class="seccion-titulo"><Cae texto={secciones[2].titulo} /></h2>
+          <Pincelada semilla={29} clase="trazo" />
+          <p class="seccion-bajada exp-frase">{sitio.experienciaFrase}</p>
+        </div>
+        <Camino
+          idioma={idioma}
+          items={experiencia.map((e) => e.data)}
+          meses={sitio.meses}
+          rangoA={sitio.rangoA}
+          actualidad={sitio.actualidad}
+          hoyRotulo={sitio.hoy}
+          egreso={sitio.egreso}
+        />
+      </div>
+      </div>
+    </section>
+
+    {/* ---------- 04 HERRAMIENTAS ---------- */}
+    <section id="herramientas" class="seccion con-indigo">
+      <div class="contenedor">
+        <div class="cabeza-ancha">
+          <Aguada semilla={22} />
+          <h2 class="seccion-titulo"><Cae texto={secciones[3].titulo} /></h2>
+          <Pincelada semilla={41} clase="trazo" />
+        </div>
+        <Herramientas
+          grupos={herramientas.map((g) => ({ id: g.id, ...g.data }))}
+        />
+      </div>
+    </section>
+
+    {/* ---------- 05 CONTACTO ----------
+        El recorrido termina donde empezó: la cordillera. La pregunta manda y
+        el correo la contesta. */}
+    <section id="contacto" class="cierre">
+      <Cordillera id="f" copiaDe="i" />
+      <Oleaje />
+      <div class="contenedor">
+        <h2 class="solo-lectores">{secciones[4].titulo}</h2>
+        <p class="cierre-titulo"><Cae texto={sitio.contactoTitulo} /></p>
+        <p class="cierre-bajada">{sitio.contactoBajada}</p>
+        {/* Letra por letra; el nombre accesible es el correo entero. */}
+        <a href={correo.href} class="cierre-correo" aria-label={correo.valor}>
+          <span class="letras" aria-hidden="true">{[...correo.valor].map((l, k) => <span class="letra" style={`--k:${k}`}><span>{l}</span></span>)}</span>
+          <Pincelada semilla={21} seco={0.8} filo={2} clase="cierre-trazo" />
+        </a>
+        <div class="acciones cierre-acciones">
+          <BotonCv rotulo={sitio.botonCv} />
+          {enlaces.filter((e) => e.tipo !== 'correo').map((e) => (
+            <a href={e.href} class="boton-sec toque" rel="me noopener">
+              {e.rotulo} <span aria-hidden="true">↗</span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <Pie sitio={sitio} />
+  </main>
+
+  <script>
+    import { activarNav } from './layout/navActiva';
+    import { activarTema } from './layout/tema';
+    activarNav();
+    activarTema();
+
+    /* La cordillera responde al mouse: cada plano se corre un poco distinto.
+       Sólo con puntero fino y sin movimiento reducido. */
+    const inicio = document.querySelector<HTMLElement>('.inicio');
+    if (inicio && matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)').matches) {
+      let pedido = 0;
+      inicio.addEventListener('pointermove', (e) => {
+        cancelAnimationFrame(pedido);
+        pedido = requestAnimationFrame(() => {
+          inicio.style.setProperty('--mx', (e.clientX / window.innerWidth - 0.5).toFixed(3));
+        });
+      }, { passive: true });
+    }
+
+    /* Cierra el menú de celular al elegir una sección y con Escape. */
+    const menu = document.querySelector<HTMLDetailsElement>('[data-menu]');
+    if (menu) {
+      menu.addEventListener('click', (e) => {
+        if ((e.target as HTMLElement).closest('a')) menu.open = false;
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && menu.open) {
+          menu.open = false;
+          menu.querySelector('summary')?.focus();
+        }
+      });
+    }
+  </script>
+</Layout>

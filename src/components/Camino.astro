@@ -1,0 +1,111 @@
+---
+/* La experiencia como un camino que se recorre de costado mientras scrolleás:
+   cada etapa es un dibujo parado sobre la misma pincelada. La tinta llega hasta
+   hoy; lo que falta son piedras sueltas hasta el torii, que es el egreso.
+
+   El movimiento es sólo CSS (camino.css). Donde no se puede fijar (movimiento
+   reducido, pantalla baja, navegador sin líneas de tiempo) la misma fila se
+   corre a mano. El script sólo acerca la etapa que recibe el foco. */
+import type { CollectionEntry } from 'astro:content';
+import Dibujo from './ui/Dibujo.astro';
+import { cadena } from '../lib/montana';
+import { camino, suelo, SUELO } from '../lib/camino';
+import { urlProyecto } from '../lib/rutas';
+
+interface Props {
+  idioma: 'es' | 'en';
+  items: CollectionEntry<'experiencia'>['data'][];
+  meses: string[];
+  rangoA: string;
+  actualidad: string;
+  hoyRotulo: string;
+  egreso: string;
+}
+const { idioma, items, meses, rangoA, actualidad, hoyRotulo, egreso } = Astro.props;
+
+/* «2020-03» o sólo «2020» */
+const fecha = (ym: string) => ym.length === 4 ? ym : `${meses[Number(ym.slice(5)) - 1].slice(0, 3)} ${ym.slice(0, 4)}`;
+const meta = items.find((e) => e.previsto);
+const total = items.length + (meta ? 1 : 0);
+if (total !== SUELO.length) throw new Error(`Hay ${total} etapas y src/lib/camino.ts tiene ${SUELO.length} alturas: agregá o sacá una en SUELO.`);
+
+const HOY = items.length * 100 - 12;
+const trazo = camino(HOY);
+const piedras = [6, 14, 22, 31, 41, 52].map((d) => HOY + d);
+const sierras = [
+  cadena([[-40, 330], [150, 190], [300, 270], [470, 90], [610, 230], [800, 150], [980, 280], [1180, 120], [1330, 220], [1640, 160]], { semilla: 19, rugosidad: 0.24 }),
+  cadena([[-40, 380], [200, 300], [420, 370], [700, 270], [930, 360], [1160, 290], [1400, 350], [1640, 280]], { semilla: 33, rugosidad: 0.2 }),
+];
+---
+
+<div class="vista" data-camino>
+  {sierras.map((s, k) => (
+    <svg class={`sierra sierra-${k + 1}`} viewBox="0 0 1600 600" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d={s.perfil} /></svg>
+  ))}
+  <div class="tira-camino" style={`--n:${total}`}>
+    <div class="suelo" aria-hidden="true">
+      <svg class="suelo-base" viewBox={`0 0 ${total * 100} 100`} preserveAspectRatio="none" focusable="false"><path id="trazo-camino" d={trazo} /></svg>
+      <span class="pincel-ventana"><svg class="pincel-pigmento" viewBox={`0 0 ${total * 100} 100`} preserveAspectRatio="none" focusable="false"><use href="#trazo-camino" /></svg></span>
+      {piedras.map((x, k) => <span class="piedra" style={`--px:${x / total}%;--py:${suelo(x) + 4}%;--j:${k}`}></span>)}
+      <span class="hoy" style={`--px:${(HOY - 3) / total}%;--py:${suelo(HOY) + 8}%`}><i></i><b>{hoyRotulo}</b></span>
+    </div>
+    <ol class="etapas">
+      {items.map((e, i) => (
+        <li class="etapa" style={`--i:${i};--y:${SUELO[i]}`}>
+          <div class="etapa-dibujo">
+            <Dibujo tipo={e.dibujo} />
+          </div>
+          <div class="etapa-texto">
+            <p class="etapa-fechas tabular">
+              <time datetime={e.desde}>{fecha(e.desde)}</time>
+              <span class="solo-lectores"> {rangoA} </span><span aria-hidden="true"> — </span>
+              {e.hasta ? <time datetime={e.hasta}>{fecha(e.hasta)}</time> : <span>{actualidad}</span>}
+            </p>
+            <h3 class="etapa-rol">
+              {e.caso ? <a href={urlProyecto(idioma, e.caso)}>{e.rol}<span class="etapa-flecha" aria-hidden="true"> →</span></a> : e.rol}
+            </h3>
+            <p class="etapa-org">{e.organizacion}</p>
+            <p class="etapa-detalle">{e.detalle.join(' ')}</p>
+          </div>
+        </li>
+      ))}
+      {meta && (
+        <li class="etapa etapa-meta" style={`--i:${items.length};--y:${SUELO[items.length]}`}>
+          <div class="etapa-dibujo"><Dibujo tipo="torii" /></div>
+          <div class="etapa-texto">
+            <p class="etapa-fechas tabular">{meta.previsto}</p>
+            <h3 class="etapa-rol">{egreso}</h3>
+            <p class="etapa-org">{meta.organizacion}</p>
+          </div>
+        </li>
+      )}
+    </ol>
+  </div>
+</div>
+
+<script>
+  /* Con la fila corrida por transform, el navegador no sabe traer a la vista
+     un enlace que quedó al costado: se lo lleva hasta su etapa con el scroll. */
+  const vista = document.querySelector<HTMLElement>('[data-camino]');
+  const pista = vista?.closest<HTMLElement>('.pista-camino');
+  const fijo = vista?.closest<HTMLElement>('.camino-fijo');
+  vista?.addEventListener('focusin', (e) => {
+    const etapa = (e.target as HTMLElement).closest<HTMLElement>('.etapa');
+    if (!etapa || !pista || !fijo || getComputedStyle(fijo).position !== 'sticky') return;
+    if (!(e.target as HTMLElement).matches(':focus-visible')) return;
+    const tira = vista.querySelector<HTMLElement>('.tira-camino')!;
+    const ancho = vista.clientWidth;
+    const corrida = tira.offsetWidth - ancho;
+    const centro = etapa.offsetLeft + etapa.offsetWidth / 2 - ancho / 2;
+    const parte = Math.max(0, Math.min(1, centro / corrida));
+    const caja = pista.getBoundingClientRect();
+    /* la fila espera quieta al principio y al final: ver camino.css */
+    const estilo = getComputedStyle(pista);
+    const espera = parseFloat(estilo.getPropertyValue('--espera-n')) * fijo.offsetHeight;
+    const final = parseFloat(estilo.getPropertyValue('--final-n')) * fijo.offsetHeight;
+    window.scrollTo({
+      top: caja.top + window.scrollY - parseFloat(getComputedStyle(fijo).top) + espera + parte * (caja.height - fijo.offsetHeight - espera - final),
+      behavior: 'instant',
+    });
+  });
+</script>

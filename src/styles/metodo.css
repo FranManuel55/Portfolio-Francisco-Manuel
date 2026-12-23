@@ -1,0 +1,228 @@
+/* ===========================================================================
+   SOBRE MÍ (Metodo.astro + metodo.ts)
+   =========================================================================== */
+
+.sobre { display: grid; gap: 2rem 4rem; }
+.sobre-texto { display: grid; align-content: start; min-width: 0; }
+.sobre-texto .fila-cabeza { margin-bottom: 2rem; }
+.sobre .lema { font-size: clamp(1.65rem, 1.2rem + 1.5vw, 2.25rem); line-height: 1.22; margin-bottom: 0; }
+.sobre .cifras { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-block: 2rem 0; padding-block: 1.5rem 0; border-bottom: 0; }
+.sobre .cifra-valor { font-size: clamp(2.8rem, 2.2rem + 1.4vw, 3.6rem); }
+
+.metodo { display: grid; gap: 1.5rem; min-width: 0; }
+.metodo-figura { min-width: 0; margin: 0; }
+.metodo-marco { container-type: inline-size; }
+.metodo figcaption { margin-top: 0.6rem; font-size: var(--text-meta); color: var(--color-muted); text-align: right; }
+
+/* La escena mide 100 × 74 y todo adentro va en cqw: es el mismo dibujo en
+   cualquier ancho, y las posiciones son sólo transform. */
+.escena { position: relative; height: 74cqw; font-family: var(--font-display); font-weight: 700; color: #191512; }
+
+/* ---- telones: el fondo de cada paso ---- */
+.telon { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; }
+.telon svg { width: 100%; height: 100%; }
+.globo, .hilos { fill: none; stroke: var(--color-tinta); stroke-width: 0.7; stroke-linecap: round; }
+.globo { fill: color-mix(in oklab, var(--pig) 12%, var(--color-papel)); }
+.hilos { stroke: var(--pig); stroke-width: 0.9; }
+.pregunta {
+  position: absolute;
+  left: 34cqw; top: 26cqw;
+  width: 32cqw; height: 22cqw;
+  display: grid;
+  place-items: center;
+  font-size: 5.4cqw;
+  letter-spacing: -0.02em;
+  color: var(--color-tinta);
+}
+.telon-3 {
+  left: 14cqw; top: 1cqw;
+  width: 72cqw; height: 72cqw;
+  padding: 4.5cqw 6cqw;
+  background: #FBF8F2;
+  border-radius: 3px;
+  box-shadow: 0 40px 60px -34px rgb(0 0 0 / 0.75), 0 12px 22px -14px rgb(0 0 0 / 0.4);
+  font-size: 5cqw;
+  line-height: 1.2;
+}
+.telon-3 span { display: block; padding-bottom: 2cqw; border-bottom: 2px solid #191512; }
+.telon-4 {
+  left: 3cqw; top: 3cqw;
+  width: 94cqw; height: 68cqw;
+  overflow: clip;
+  border-radius: 10px;
+  background: #EDE8DC;
+  border: 1px solid rgb(0 0 0 / 0.25);
+  box-shadow: 0 50px 70px -40px rgb(0 0 0 / 0.75), 0 18px 28px -18px rgb(0 0 0 / 0.45);
+}
+.telon-barra { display: flex; align-items: center; gap: 1.2cqw; height: 6cqw; padding: 0 2.4cqw; background: #29231F; }
+.telon-barra i { width: 1.6cqw; height: 1.6cqw; border-radius: 50%; background: #8A8077; }
+
+[data-paso="1"] .telon-1, [data-paso="2"] .telon-2, [data-paso="3"] .telon-3, [data-paso="4"] .telon-4 { opacity: 1; }
+
+/* ---- las notas ---- */
+.nota { position: absolute; left: 0; top: 0; width: 40cqw; height: 13cqw; }
+[data-paso="1"] .nota-1 { transform: translate(8cqw, 9cqw) rotate(-5deg); }
+[data-paso="1"] .nota-2 { transform: translate(52cqw, 8cqw) rotate(4deg); }
+[data-paso="1"] .nota-3 { transform: translate(9cqw, 35cqw) rotate(4deg); }
+[data-paso="1"] .nota-4 { transform: translate(53cqw, 36cqw) rotate(-6deg); }
+
+[data-paso="2"] .nota-1 { transform: translate(3cqw, 5cqw); }
+[data-paso="2"] .nota-2 { transform: translate(57cqw, 5cqw); }
+[data-paso="2"] .nota-3 { transform: translate(3cqw, 56cqw); }
+[data-paso="2"] .nota-4 { transform: translate(57cqw, 56cqw); }
+
+[data-paso="3"] .nota { transform: translate(20cqw, calc(16cqw + var(--i) * 13.4cqw)); }
+
+[data-paso="4"] .nota-1 { transform: translate(7cqw, 13cqw); }
+[data-paso="4"] .nota-2 { transform: translate(53cqw, 13cqw); }
+[data-paso="4"] .nota-3 { transform: translate(7cqw, 41.5cqw); }
+[data-paso="4"] .nota-4 { transform: translate(53cqw, 41.5cqw); }
+
+.cara { position: absolute; left: 0; top: 0; opacity: 0; }
+.cara-dicho {
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: #FBF8F2;
+  border-radius: 3px;
+  box-shadow: 0 14px 22px -12px rgb(0 0 0 / 0.55), 0 0 0 1px rgb(25 21 18 / 0.12);
+  font-size: 5cqw;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+.cara-req { height: 100%; display: flex; align-items: center; gap: 2.6cqw; font-size: 4.5cqw; letter-spacing: -0.01em; white-space: nowrap; }
+.cara-req svg { flex: none; width: 5.4cqw; height: 5.4cqw; fill: none; stroke: #3F6284; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.cara-pant { width: 100%; height: 25cqw; padding: 2.6cqw 3cqw; background: #FBF8F2; border-radius: 4px; box-shadow: 0 0 0 1px rgb(25 21 18 / 0.14); }
+.cara-pant span { display: block; font-size: 4.2cqw; line-height: 1.2; }
+.cara-pant svg { display: block; width: 100%; height: 11cqw; margin-top: 2.6cqw; }
+.cara-pant path { fill: none; stroke: #3F6284; stroke-width: 7; opacity: 0.7; }
+
+:is([data-paso="1"], [data-paso="2"]) .cara-dicho, [data-paso="3"] .cara-req, [data-paso="4"] .cara-pant { opacity: 1; }
+
+/* ---- los pasos ---- */
+.pasos-metodo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem 1.25rem; }
+.paso-metodo {
+  position: relative;
+  display: grid;
+  gap: 0.2rem;
+  align-content: start;
+  width: 100%;
+  height: 100%;
+  min-height: 44px;
+  padding: 0.5rem 0 1rem;
+  background: none;
+  border: 0;
+  border-bottom: 1px solid color-mix(in oklab, var(--color-piedra) 45%, transparent);
+  color: var(--color-tinta);
+  font: inherit;
+  text-align: left;
+}
+.paso-metodo:enabled { cursor: pointer; transition: color 260ms ease; }
+.paso-metodo[data-estado="falta"], .paso-metodo[data-estado="hecho"] { color: var(--color-muted); }
+@media (hover: hover) { .paso-metodo[data-estado]:hover { color: var(--color-tinta); } }
+.paso-titulo { font-family: var(--font-display); font-weight: 700; font-size: clamp(1.25rem, 1rem + 0.8vw, 1.6rem); line-height: 1.2; letter-spacing: -0.02em; }
+.paso-num { margin-right: 0.5rem; font-size: 0.95rem; color: var(--color-laca); }
+.paso-texto { font-size: 0.95rem; line-height: 1.4; color: var(--color-tinta-2); }
+.paso-trazo { position: absolute; left: 0; right: 0; bottom: -4px; height: 7px; color: var(--pig); }
+.paso-metodo[data-estado="falta"] .pincel-ventana { transform: translateX(-100%); }
+
+@media (min-width: 44rem) {
+  .pasos-metodo { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (max-width: 59.99rem) {
+  .sobre { gap: 2.5rem; }
+  .metodo-figura { width: 100%; max-width: 38rem; margin-inline: auto; }
+}
+/* Escritorio: el texto y la escena lado a lado, y los pasos cruzan abajo de
+   punta a punta. .metodo se disuelve para que sus dos partes usen la grilla. */
+@media (min-width: 60rem) {
+  #sobre-mi { padding-block: 3rem 5rem; }
+  .sobre { grid-template-columns: minmax(0, 27rem) minmax(0, 37rem); justify-content: space-between; align-items: center; }
+  .recorrido-angosto, .metodo { display: contents; }
+  .pasos-metodo { grid-column: 1 / -1; gap: 0; }
+  .paso-metodo { padding-right: 1.25rem; }
+}
+
+/* ===========================================================================
+   MOVIMIENTO
+   =========================================================================== */
+@media (prefers-reduced-motion: no-preference) {
+  /* TRADUCIR: cada nota viaja a su lugar, una atrás de otra, y recién en el
+     camino cambia de cara. Se ve que el pedido y la pantalla son lo mismo. */
+  .nota { transition: transform 900ms var(--ease-tinta) calc(var(--i) * 80ms); }
+  .cara { transition: opacity 380ms ease calc(180ms + var(--i) * 80ms); }
+  .telon { transition: opacity 420ms ease; }
+  .telon-3, .telon-4 { transform: translateY(-3cqw) scale(0.97); transition: opacity 420ms ease, transform 800ms var(--ease-tinta); }
+  [data-paso="3"] .telon-3, [data-paso="4"] .telon-4 { transform: none; }
+
+  /* Mientras son palabras sueltas, no se quedan quietas. */
+  :is([data-paso="1"], [data-paso="2"]) .cara-dicho { animation: suelta 3.4s ease-in-out calc(var(--i) * -1.1s) infinite alternate var(--pausa, running); }
+
+  /* TURNO (sólo si la sección no se fija): la pincelada es el reloj. Con el mouse o el foco en los pasos se
+     detiene; al elegir uno, no sigue más. */
+  .paso-trazo .pincel-ventana, .paso-trazo .pincel-pigmento { animation: none; }
+  .metodo:not([data-mano], [data-scroll]) [data-estado="actual"] .pincel-ventana { animation: ventana-pincel 4.2s linear both var(--pausa-paso, var(--pausa, running)); }
+  .metodo:not([data-mano], [data-scroll]) [data-estado="actual"] .pincel-pigmento { animation: pigmento-pincel 4.2s linear both var(--pausa-paso, var(--pausa, running)); }
+  .metodo:has(:focus-visible) { --pausa-paso: paused; }
+  @media (hover: hover) {
+    .metodo:has(.escena:hover, .pasos-metodo:hover) { --pausa-paso: paused; }
+    .paso-titulo { transition: transform 320ms var(--ease-tinta); }
+    .paso-metodo:hover .paso-titulo { transform: translateX(5px); }
+  }
+}
+
+/* ===========================================================================
+   EL RECORRIDO: mientras scrolleás, la sección queda fija y sólo cambia la
+   escena. En escritorio se fija entera; en celular, donde no entra, se fijan
+   la escena y los pasos. Si la pantalla es muy baja, con movimiento reducido o
+   sin JavaScript no se fija nada y quedan los botones.
+   Estas dos condiciones están repetidas en metodo.ts.
+   =========================================================================== */
+@media (prefers-reduced-motion: no-preference) and (min-width: 60rem) and (min-height: 37rem) {
+  .js .recorrido-ancho { --alto-fijo: calc(100svh - var(--altura-cabecera)); height: calc(var(--alto-fijo) + 4 * var(--tramo)); view-timeline: --recorrido block; view-timeline-inset: var(--altura-cabecera) 0px; }
+  /* abajo queda lugar para el brochazo de Experiencia, que se mete acá */
+  .js #sobre-mi { padding-block: 0 4.5rem; overflow: visible; }
+  /* ya está fija la sección entera: el título no se fija por su cuenta */
+  .js .sobre .fila-cabeza { position: relative; top: auto; }
+  .js .sobre { position: sticky; top: var(--altura-cabecera); min-height: var(--alto-fijo); align-content: center; padding-block: 1rem; }
+  /* que la escena, la nota y los pasos entren siempre en el alto que hay */
+  .js .metodo-figura { width: 100%; max-width: calc((var(--alto-fijo) - 13.5rem) / 0.74); justify-self: end; }
+
+  /* Lo que está fijo no avanza con su propia posición: se termina de pintar
+     mientras la sección sube, antes de fijarse. */
+  @supports (animation-timeline: view()) {
+    .js .sobre .seccion-titulo .cae > span { animation-timeline: var(--sin-fusion, --recorrido); animation-range: entry calc(25% + var(--k) * 8%) entry calc(55% + var(--k) * 8%); }
+    .js .sobre .trazo :is(.pincel-ventana, .pincel-pigmento) { animation-timeline: var(--sin-fusion, --recorrido); animation-range: entry 35% entry 80%; }
+    .js .sobre .lema .cae > span { animation-timeline: var(--sin-fusion, --recorrido); animation-range: entry calc(40% + var(--k) * 2.6%) entry calc(52% + var(--k) * 2.6%); }
+    .js .sobre .tira > span { animation-timeline: var(--sin-fusion, --recorrido); animation-range: entry 60% entry calc(85% + var(--k) * 5%); }
+  }
+}
+@media (prefers-reduced-motion: no-preference) and (max-width: 59.99rem) and (min-height: 34rem) {
+  .js .recorrido-angosto { --alto-fijo: calc(100svh - var(--altura-cabecera)); height: calc(var(--alto-fijo) + 4 * var(--tramo)); view-timeline: --recorrido block; view-timeline-inset: var(--altura-cabecera) 0px; }
+  .js #sobre-mi { padding-bottom: 3rem; }
+  .js .metodo { position: sticky; top: var(--altura-cabecera); min-height: var(--alto-fijo); align-content: center; }
+}
+.recorrido { --tramo: 45svh; }
+/* Notebooks bajas: lo mismo, más junto. */
+@media (prefers-reduced-motion: no-preference) and (min-width: 60rem) and (min-height: 37rem) and (max-height: 46rem) {
+  .js .sobre { row-gap: 1.1rem; padding-block: 0.5rem; }
+  .js .sobre .fila-cabeza { margin-bottom: 1.25rem; }
+  .js .sobre .lema { font-size: 1.8rem; }
+  .js .sobre .cifras { margin-top: 1.25rem; padding-top: 1.1rem; }
+  .js .sobre .cifra-valor { font-size: 2.8rem; }
+  .js .metodo-figura { max-width: calc((var(--alto-fijo) - 11.5rem) / 0.74); }
+}
+
+/* La pincelada de cada paso avanza con el scroll: dice cuánto falta para el
+   próximo. Sin líneas de tiempo de scroll se ve entera en el paso actual. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    [data-scroll] .paso-trazo :is(.pincel-ventana, .pincel-pigmento) {
+      animation: ventana-pincel linear both;
+      animation-timeline: var(--sin-fusion, --recorrido);
+      animation-range: contain calc(var(--i) * 25%) contain calc(var(--i) * 25% + 25%);
+    }
+    [data-scroll] .paso-trazo .pincel-pigmento { animation-name: pigmento-pincel; }
+  }
+}
+@keyframes suelta { from { transform: translateY(-0.7cqw); } to { transform: translateY(0.7cqw); } }

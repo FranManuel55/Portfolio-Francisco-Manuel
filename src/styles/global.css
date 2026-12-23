@@ -1,0 +1,292 @@
+@import "tailwindcss";
+@import "./estructura.css";
+@import "./pigmentos.css";
+@import "./vitrina.css";
+@import "./metodo.css";
+@import "./camino.css";
+@import "./herramientas.css";
+@import "./movimiento.css";
+@import "./constante.css";
+
+/* ===========================================================================
+   PAPEL Y TINTA
+   Un póster: papel crema, tinta negra pesada, y el bermellón con el que se
+   pintan los torii. La paleta sale de la ilustración de referencia.
+
+   EL BERMELLÓN TIENE DOS OFICIOS, y la diferencia no es estética:
+     --bermellon #E8734A da 2,66:1 sobre el papel. Es PINTURA: sirve para
+       rellenos, formas grandes y el arte. Nunca para texto, ni grande.
+     --laca      #B14A1A da 4,82:1. Es TINTA: enlaces y texto de acento.
+   Son el mismo tono con distinta carga. Mezclarlos es lo que rompe la
+   legibilidad sin que se note hasta que alguien no puede leer.
+
+   Ratios con la fórmula WCAG 2.x, truncados (4,499 falla 4,5).
+   =========================================================================== */
+
+@theme {
+  --color-papel: #F5F1E8;
+  --color-papel-2: #EDE8DC;
+  --color-papel-3: #E3DCCC;
+
+  --color-tinta: #191512;        /* 16,09 · NUNCA #000                        */
+  --color-tinta-2: #4A423B;      /* 8,73                                      */
+  --color-muted: #6B625A;        /* 5,29                                      */
+  --color-piedra: #9A9A98;       /* 2,50 · filetes y piedra. NO es texto       */
+
+  --color-bermellon: #E8734A;    /* PINTURA · 2,66 · relleno y arte, no texto */
+  --color-laca: #B14A1A;         /* TINTA · 4,82 · enlaces y acento           */
+  --color-laca-fuerte: #A04015;  /* 5,75 · hover                              */
+  --color-on-bermellon: #191512; /* 6,03 sobre relleno bermellón              */
+
+  --font-display: "Zen Old Mincho", "Mincho reserva", Georgia, "Times New Roman", serif;
+  --font-sans: "Zen Kaku Gothic New", "Kaku reserva", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-serif: "Zen Old Mincho", Georgia, serif;
+  --font-mono: "Zen Kaku Gothic New", "Segoe UI", system-ui, sans-serif;
+
+  /* Escala de afiche. El titular se limita también por ALTO (svh): en una
+     notebook de 768 px los botones y la ficha tienen que entrar sin bajar. */
+  --text-hero: clamp(2.5rem, min(1.1rem + 3.5vw, 8.4svh), 4.75rem);
+  --text-h2: clamp(2.2rem, 1.5rem + 2.4vw, 3.6rem);
+  --text-h3: clamp(1.1rem, 1.03rem + 0.3vw, 1.3rem);
+  --text-lead: clamp(1.05rem, 1rem + 0.34vw, 1.22rem);
+  --text-meta: 0.8750rem;
+  --text-ord: 0.8125rem;
+
+  --spacing-ma1: 0.5rem;
+  --spacing-ma2: 1rem;
+  --spacing-ma3: 2rem;
+  --spacing-ma4: 3.5rem;
+  --spacing-ma5: 6rem;
+  --spacing-ma6: 10rem;
+
+  --measure: 34em;
+  --page: 78rem;
+
+  --ease-tinta: linear(0, .0046 2.5%, .0689 10%, .2705 22.5%, .4267 30%, .5817, .7134 42.5%, .8228, .9018 55%, .9507, .9793 67.5%, .9932, 1);
+}
+
+/* ===========================================================================
+   MODO OSCURO POR DEFECTO — «papel sobre tinta».
+   El sitio arranca en oscuro para todos, sin mirar la preferencia del
+   sistema. El claro existe sólo como elección explícita: data-theme="light",
+   que estampa el script bloqueante del <head> antes de pintar. Sin JavaScript
+   también se ve en oscuro, porque es el valor de base del CSS.
+   Los tokens claros siguen siendo los del @theme de arriba: este bloque los
+   pisa en todo lo que no sea data-theme="light".
+   El bermellón NO cambia: es pintura y se lee igual sobre los dos fondos con
+   texto oscuro encima (6,03). La laca sí: en oscuro pasa a un salmón claro.
+   Ratios sobre #16120F.
+   =========================================================================== */
+
+:root {
+  color-scheme: light;
+  --color-superficie: #FAF7F1;
+  --color-abierto: #2F6B3A;
+  --brillo-borde: rgb(255 255 255 / 0.6);
+  --fusion-arte: multiply;   /* el blanco del grabado desaparece en el papel */
+  --filtro-arte: none;
+  --grano: 0.38;
+  --trama-op: 0.42;
+}
+
+:root:not([data-theme="light"]) {
+  color-scheme: dark;
+  --color-papel: #16120F;
+  --color-papel-2: #1D1814;
+  --color-papel-3: #29221D;
+  --color-superficie: #211B17;
+  --color-tinta: #F2ECE0;        /* 16,2 */
+  --color-tinta-2: #D4CBBC;      /* 11,9 */
+  --color-muted: #A9A091;        /* 7,3  */
+  --color-piedra: #5E564F;
+  --color-laca: #F0A07E;         /* 8,6  */
+  --color-laca-fuerte: #F7BEA4;
+  --color-abierto: #6CC27E;
+  --brillo-borde: rgb(255 255 255 / 0.04);
+  /* el grabado se invierte y se suma: los trazos negros pasan a luz tenue */
+  --fusion-arte: screen;
+  --filtro-arte: invert(1);
+  --grano: 0.14;
+  --trama-op: 0.16;
+}
+
+/* ===========================================================================
+   TIPOGRAFÍA — autohospedada, subset latin.
+   Las dos familias son de Yoshimichi Ohira, así que armonizan por diseño.
+   Mincho (la serifa japonesa) para los títulos; Kaku Gothic para el texto.
+   =========================================================================== */
+
+@font-face {
+  font-family: "Zen Old Mincho";
+  font-style: normal; font-weight: 400; font-display: swap;
+  src: url("/fonts/mincho-400.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+2070-209F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Zen Old Mincho";
+  font-style: normal; font-weight: 700; font-display: swap;
+  src: url("/fonts/mincho-700.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+2070-209F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Zen Kaku Gothic New";
+  font-style: normal; font-weight: 400; font-display: swap;
+  src: url("/fonts/kaku-400.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+2070-209F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Zen Kaku Gothic New";
+  font-style: normal; font-weight: 500; font-display: swap;
+  src: url("/fonts/kaku-500.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+2070-209F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* Reservas con las medidas de las fuentes reales: si el woff2 llega tarde,
+   el cambio no reacomoda la página. Los porcentajes salen de medir los
+   textos del sitio con cada par. */
+@font-face {
+  font-family: "Mincho reserva"; font-weight: 400; src: local("Georgia");
+  size-adjust: 98.04%; ascent-override: 118.3%; descent-override: 29.6%; line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Mincho reserva"; font-weight: 700; src: local("Georgia Bold"), local("Georgia-Bold");
+  size-adjust: 91.01%; ascent-override: 127.5%; descent-override: 31.9%; line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Kaku reserva"; font-weight: 400; src: local("Arial"), local("ArialMT");
+  size-adjust: 97.89%; ascent-override: 118.5%; descent-override: 29.6%; line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Kaku reserva"; font-weight: 500; src: local("Arial"), local("ArialMT");
+  size-adjust: 98.38%; ascent-override: 117.9%; descent-override: 29.5%; line-gap-override: 0%;
+}
+
+/* ===========================================================================
+   BASE
+   =========================================================================== */
+
+html {
+  overflow-x: clip;
+  scroll-behavior: smooth;
+  --altura-cabecera: 4.5rem;
+  scroll-padding-top: calc(var(--altura-cabecera) + 1rem);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+body {
+  background: var(--color-papel);
+  color: var(--color-tinta);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.68;
+  font-synthesis-weight: none;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  position: relative;
+}
+
+/* El grano del papel: un ruido finísimo encima de todo. Es lo que separa un
+   fondo plano de algo impreso. Va en el body para no costar un elemento más,
+   y con pointer-events:none para no comerse ningún clic. */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: var(--grano);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.86' numOctaves='3'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23g)' opacity='0.46'/%3E%3C/svg%3E");
+  mix-blend-mode: multiply;
+}
+
+em, i, cite, address { font-style: normal; font-weight: 500; }
+.tabular, time, dd { font-variant-numeric: tabular-nums; }
+
+:where(h1, h2, h3, h4) {
+  text-wrap: balance;
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.1;
+}
+
+:where(p) { margin: 0; text-wrap: pretty; }
+:where(ul, ol, dl, dd) { margin: 0; padding: 0; }
+:where(li) { list-style: none; }
+
+/* Enlaces en LACA, no en bermellón: el bermellón da 2,66 y no se lee. Y con
+   subrayado siempre, porque el color por sí solo no distingue un enlace. */
+a {
+  color: var(--color-laca);
+  text-decoration-line: underline;
+  text-decoration-thickness: 0.07em;
+  text-underline-offset: 0.2em;
+  transition: color 160ms ease, text-decoration-thickness 160ms ease;
+}
+a:focus-visible {
+  color: var(--color-laca-fuerte);
+  text-decoration-thickness: 0.14em;
+}
+@media (hover: hover) {
+  a:hover {
+    color: var(--color-laca-fuerte);
+    text-decoration-thickness: 0.14em;
+  }
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-laca);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px var(--color-papel);
+  border-radius: 2px;
+}
+:focus:not(:focus-visible) { outline: none; }
+
+[hidden] { display: none !important; }
+
+@media (forced-colors: active) {
+  :focus-visible { outline-color: Highlight; box-shadow: none; }
+  body::after, .cordillera { display: none !important; }
+}
+
+@media print {
+  *, *::before, *::after {
+    animation: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+  body { background: #fff; color: #191512; }
+  body::after, .cordillera, .no-imprimir { display: none !important; }
+  a { text-decoration: underline; color: #191512; }
+  .boton-cv, .boton-sec {
+    background: #fff !important;
+    color: #191512 !important;
+    border-color: #191512 !important;
+  }
+}
+
+.salto-contenido {
+  position: absolute;
+  left: -9999px; top: 0; z-index: 100;
+  background: var(--color-papel);
+  color: var(--color-tinta);
+  padding: 0.75rem 1rem;
+  border: 2px solid var(--color-laca);
+}
+.salto-contenido:focus { left: 0.5rem; top: 0.5rem; }
+
+.medida { max-width: var(--measure); }
+.toque { min-height: 44px; display: inline-flex; align-items: center; }
+
+.solo-lectores {
+  position: absolute;
+  width: 1px; height: 1px;
+  margin: -1px; padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

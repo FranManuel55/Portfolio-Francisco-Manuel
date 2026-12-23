@@ -1,0 +1,74 @@
+---
+/* Tarjeta de proyecto para la grilla de la portada.
+
+   Toda la tarjeta es clicable, pero el enlace es uno solo (el título): un
+   ::after estirado cubre la tarjeta. Así el lector de pantalla oye un enlace
+   con nombre útil («CS2 · precio antes de salir») y no seis enlaces
+   repetidos, y el orden de tabulación tiene una parada por tarjeta. */
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import EsquemaLanding from './EsquemaLanding.astro';
+
+interface Props {
+  href: string;
+  titulo: string;
+  resumen: string;
+  categoria: string;
+  periodo: string;
+  stack: string[];
+  verProyecto: string;
+  miniatura?: ImageMetadata;
+  miniaturaAlt?: string;
+  tituloHueco: string;
+  notaHueco: string;
+  transicion?: string;
+  /* Proyecto sin capturas por confidencialidad: en vez del esquema de una
+     landing muestra los pasos de su diagrama, y va sin rojo (el Notti). */
+  pasos?: { titulo: string }[];
+}
+const p = Astro.props;
+/* En la tarjeta van cuatro tecnologías como mucho: el resto está en la
+   página del proyecto. */
+const visibles = p.stack.slice(0, 4);
+const pasos = p.miniatura ? [] : (p.pasos ?? []);
+const resto = p.stack.length - visibles.length;
+---
+
+<article class:list={['tarjeta', 'revelar-lento', pasos.length > 0 && 'tarjeta-sobria']}>
+  <div class="tarjeta-visual">
+    {p.miniatura ? (
+      <Image
+        src={p.miniatura}
+        alt={p.miniaturaAlt ?? ''}
+        widths={[400, 720, 1100]}
+        sizes="(min-width: 70rem) 33rem, (min-width: 44rem) 46vw, 92vw"
+        loading="lazy"
+        class="tarjeta-img"
+        style={p.transicion ? `view-transition-name:${p.transicion}` : undefined}
+      />
+    ) : pasos.length > 0 ? (
+      <div class="mini-flujo" aria-hidden="true">
+        {pasos.map((s, i) => <span style={`--i:${i}`}>{s.titulo}</span>)}
+      </div>
+    ) : (
+      <EsquemaLanding rotulo={p.tituloHueco} nota={p.notaHueco} />
+    )}
+  </div>
+  <div class="tarjeta-cuerpo">
+    <p class="tarjeta-meta">
+      <span class="tarjeta-categoria">{p.categoria}</span>
+      <span class="tabular">{p.periodo}</span>
+    </p>
+    <h3 class="tarjeta-titulo">
+      <a href={p.href} class="tarjeta-enlace">{p.titulo}</a>
+    </h3>
+    <p class="tarjeta-resumen">{p.resumen}</p>
+    <ul class="chips">
+      {visibles.map((t) => <li class="chip">{t}</li>)}
+      {resto > 0 && <li class="chip chip-resto">+{resto}</li>}
+    </ul>
+    <p class="tarjeta-ir" aria-hidden="true">
+      {p.verProyecto} <span class="tarjeta-flecha">→</span>
+    </p>
+  </div>
+</article>

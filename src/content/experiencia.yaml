@@ -1,0 +1,57 @@
+# Fechas en YYYY-MM, o YYYY si no se sabe el mes. `hasta: null` = vigente.
+# El orden se deriva de la fecha en el componente, no se mantiene a mano.
+# Los textos salen del CV, que es la redacción propia de Francisco.
+
+utn:
+  tipo: formacion
+  rol: "Ingeniería en Sistemas de Información"
+  organizacion: "UTN, Facultad Regional Mendoza"
+  desde: "2020" # lo dijo Francisco; el mes no
+  hasta: null
+  detalle:
+    - "Cursando 5.º año."
+  dibujo: libros
+  previsto: 2027
+
+notti:
+  tipo: trabajo
+  rol: "Sistema de gestión de stock"
+  organizacion: "Microbiología, Hospital Notti"
+  desde: "2026-02"
+  hasta: null
+  detalle:
+    - "Relevamiento, frontend y aportes en backend. Hoy en uso."
+  caso: stock-microbiologia-notti
+  dibujo: estante
+
+freelance:
+  tipo: trabajo
+  rol: "Desarrollador web freelance"
+  organizacion: "Clientes de distintos rubros"
+  desde: "2026-01"
+  hasta: null
+  detalle:
+    - "Landing pages para comercios, con el feed de Instagram por su API oficial."
+  caso: tipitipi
+  dibujo: web
+
+airbnb:
+  tipo: trabajo
+  rol: "Host"
+  organizacion: "Airbnb"
+  desde: "2024-03"
+  dibujo: casa
+  hasta: "2025-09"
+  detalle:
+    # el 4,9 ya está en «Sobre mí»; esto sale del CV
+    - "Reservas, reclamos y mensajes automáticos a huéspedes."
+
+laurencio:
+  tipo: trabajo
+  rol: "Secretario"
+  organizacion: "Centro Médico Laurencio"
+  desde: "2023-02"
+  dibujo: agenda
+  hasta: "2024-11"
+  detalle:
+    - "Agendas, recepción y digitalización de historias clínicas."

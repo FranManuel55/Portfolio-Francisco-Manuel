@@ -1,3 +1,8 @@
+# Material de entrada: CV original, foto y capturas sin procesar.
+# No se versiona: es la fuente, no el entregable.
+# (El CV sí se publica, en public/cv.pdf, por decisión de Francisco.)
+material/
+
 # build output
 dist/
 
@@ -22,3 +27,6 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+
+# versiones de diseño guardadas para poder volver atrás (sólo en esta máquina)
+.versiones/

@@ -1,0 +1,32 @@
+---
+/* Una pincelada de tinta que se «pinta» al recorrer.
+
+   El revelado es de doble traslación: la ventana (.pincel-ventana) entra
+   desde la izquierda y el pigmento de adentro (el SVG) se mueve lo mismo en
+   sentido contrario, así el trazo queda quieto en el papel y lo que avanza es
+   el borde, como la punta del pincel. Las dos son transform: nada de
+   stroke-dashoffset ni clip-path, que repintan en cada frame.
+
+   La forma se calcula en el build (src/lib/pincel.ts). aria-hidden: es tinta,
+   no información. Sin CSS, el width/height chicos evitan un manchón gigante. */
+import { pincelada } from '../../lib/pincel';
+
+interface Props {
+  semilla?: number;
+  seco?: number;
+  cerdas?: number;
+  puntos?: number;
+  filo?: number;
+  clase?: string;
+}
+const { semilla = 7, seco = 0.6, cerdas, puntos, filo, clase = '' } = Astro.props;
+const d = pincelada({ semilla, seco, cerdas, puntos, filo });
+---
+
+<span class:list={['pincel', clase]} aria-hidden="true">
+  <span class="pincel-ventana">
+    <svg class="pincel-pigmento" viewBox="0 0 1000 80" preserveAspectRatio="none" width="160" height="12" focusable="false">
+      <path d={d} fill="currentColor" />
+    </svg>
+  </span>
+</span>

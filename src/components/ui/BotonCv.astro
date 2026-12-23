@@ -1,0 +1,21 @@
+---
+import { hayCv } from '../../lib/cv';
+
+interface Props {
+  rotulo?: string;
+}
+const { rotulo = 'Descargar CV (PDF)' } = Astro.props;
+---
+
+{
+  hayCv && (
+    <a
+      href="/cv.pdf"
+      class="boton-cv toque"
+      download="CV-Francisco-Manuel.pdf"
+      type="application/pdf"
+    >
+      {rotulo}
+    </a>
+  )
+}

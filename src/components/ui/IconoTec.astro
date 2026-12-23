@@ -1,0 +1,71 @@
+---
+import * as si from 'simple-icons';
+
+/* El icono se resuelve en TIEMPO DE BUILD y se inlinea como un <path>: no
+   entra el paquete al bundle, no hay petición por icono y no hay JavaScript.
+   simple-icons pesa megabytes en node_modules y cero en dist.
+
+   El SVG va aria-hidden y el nombre de la tecnología siempre está como texto
+   al lado: un icono solo no es un nombre accesible, y «React» escrito es lo
+   que lee un lector de pantalla y lo que encuentra un Ctrl+F. */
+
+interface Props {
+  nombre: string;
+  /* Cuando es true el icono toma su color de marca; si no, hereda el del
+     texto. Por defecto hereda: veinte logos de colores a la vez son un
+     muestrario, no una jerarquía. */
+  color?: boolean;
+}
+const { nombre, color = false } = Astro.props;
+
+/* De «Tailwind CSS» a «siTailwindcss». Los casos que no salen de la regla se
+   mapean a mano, y los que no existen simplemente no dibujan icono. */
+const ALIAS: Record<string, string> = {
+  'next.js': 'siNextdotjs',
+  'nextjs': 'siNextdotjs',
+  'tailwind css': 'siTailwindcss',
+  'tailwind': 'siTailwindcss',
+  'c++': 'siCplusplus',
+  'virtualbox': 'siVirtualbox',
+  'html': 'siHtml5',
+  'css': 'siCss',
+  'java': 'siOpenjdk',
+};
+
+const clave = nombre.trim().toLowerCase();
+const id =
+  ALIAS[clave] ??
+  'si' + clave.replace(/[^a-z0-9]/g, '').replace(/^./, (c) => c.toUpperCase());
+
+/* SQL y las redes no son marcas: llevan un dibujo genérico. */
+const RED = {
+  hex: '3F6284',
+  path: 'M12 1a4 4 0 0 0-1 7.87V11H5.5A1.5 1.5 0 0 0 4 12.5v2.63a4 4 0 1 0 2 0V13h12v2.13a4 4 0 1 0 2 0V12.5a1.5 1.5 0 0 0-1.5-1.5H13V8.87A4 4 0 0 0 12 1z',
+};
+const PROPIOS: Record<string, { path: string; hex: string }> = {
+  sql: {
+    hex: '3F6284',
+    path: 'M12 1C6.5 1 2 2.8 2 5s4.5 4 10 4 10-1.8 10-4-4.5-4-10-4zM2 8v4c0 2.2 4.5 4 10 4s10-1.8 10-4V8c-1.9 1.9-5.7 3-10 3S3.9 9.9 2 8zM2 15v4c0 2.2 4.5 4 10 4s10-1.8 10-4v-4c-1.9 1.9-5.7 3-10 3s-8.1-1.1-10-3z',
+  },
+  redes: RED,
+  networking: RED,
+};
+
+const icono = PROPIOS[clave] ?? (id ? ((si as Record<string, any>)[id] ?? null) : null);
+---
+
+{
+  icono && (
+    <svg
+      class="icono-tec"
+      viewBox="0 0 24 24"
+      width="16"
+      height="16"
+      aria-hidden="true"
+      focusable="false"
+      style={color ? `color:#${icono.hex}` : undefined}
+    >
+      <path d={icono.path} fill="currentColor" />
+    </svg>
+  )
+}

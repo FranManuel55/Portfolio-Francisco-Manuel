@@ -1,0 +1,19 @@
+---
+/* Una mancha de tinta que se expande sobre el papel cuando la sección entra
+   en vista: marca el comienzo de un bloque. Escala y opacidad, nada más. */
+import { mancha } from '../../lib/pincel';
+
+interface Props {
+  semilla?: number;
+  clase?: string;
+}
+const { semilla = 3, clase = '' } = Astro.props;
+const { nucleo, halo } = mancha(semilla);
+---
+
+<span class:list={['mancha', clase]} aria-hidden="true">
+  <svg viewBox="-100 -100 200 200" width="40" height="40" focusable="false">
+    <path class="mancha-halo" d={halo} fill="currentColor" />
+    <path d={nucleo} fill="currentColor" />
+  </svg>
+</span>

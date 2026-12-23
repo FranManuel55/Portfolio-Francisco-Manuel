@@ -1,0 +1,20 @@
+---
+import { getEntry } from 'astro:content';
+import Layout from '../layouts/Layout.astro';
+import Cordillera from '../components/fondo/Cordillera.astro';
+import Torii from '../components/ui/Torii.astro';
+
+const sitio = (await getEntry('sitio', 'general'))!.data;
+---
+
+<Layout titulo={`${sitio.errorTitulo} — ${sitio.nombre}`} descripcion={sitio.descripcion}>
+  <main class="documento heroe" tabindex="-1">
+    <Cordillera id="e" quieta />
+    <div class="contenedor error-cuerpo">
+      <span class="sello" aria-hidden="true"><Torii /></span>
+      <h1 class="titular">{sitio.errorTitulo}</h1>
+      <p class="bajada">{sitio.errorLinea}</p>
+      <div class="acciones"><a href="/" class="boton-cv toque">{sitio.errorVolver}</a></div>
+    </div>
+  </main>
+</Layout>

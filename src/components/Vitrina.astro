@@ -1,0 +1,129 @@
+---
+/* La vitrina de proyectos: uno por vez y en grande.
+
+   A la izquierda los nombres (pestañas) y el texto del elegido; a la derecha
+   el proyecto adentro de una compu y un celular que se recorren solos. El
+   Notti no se puede mostrar, así que van la carta y el recorrido genérico del
+   stock, como hojas de papel y sin rojo.
+
+   Sin JavaScript no hay pestañas: quedan los proyectos uno debajo del otro.
+   Los roles de pestaña los pone vitrina.ts, porque sin él serían mentira. */
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import Pincelada from './tinta/Pincelada.astro';
+import { nombreTransicion, urlProyecto, type Idioma } from '../lib/rutas';
+
+interface Props {
+  idioma: Idioma;
+  proyectos: CollectionEntry<'proyectos'>[];
+  sitio: {
+    categorias: Record<string, string>;
+    rotuloRol: string;
+    rotuloStack: string;
+    verCaso: string;
+    verSitio: string;
+    nuevaPestana: string;
+    secciones: { proyectos: string };
+  };
+}
+const { idioma, proyectos, sitio } = Astro.props;
+const dominio = (u: string) => u.replace(/^https?:\/\//, '').replace(/\/$/, '');
+/* La primera pantalla se repite al final para que el recorrido cierre sin salto. */
+const cinta = <T,>(xs: T[]): T[] => [...xs, xs[0]];
+---
+
+<div class="vitrina" data-vitrina>
+  <div class="vitrina-lado">
+  <slot />
+  <div class="vitrina-lista" data-vitrina-lista aria-label={sitio.secciones.proyectos}>
+    {proyectos.map((p, i) => (
+      <button type="button" class="ficha-tab" data-activa={i === 0 ? '' : undefined}>
+        <span class="ficha-tab-titulo">
+          <span class="ficha-tab-largo">{p.data.titulo}</span>
+          <span class="ficha-tab-corto">{p.data.tituloCorto ?? p.data.titulo}</span>
+        </span>
+        <span class="ficha-tab-meta">{sitio.categorias[p.data.categoria]} · {p.data.periodo}</span>
+        <Pincelada semilla={30 + i * 11} seco={0.5} filo={2} cerdas={9} puntos={12} clase="ficha-tab-trazo" />
+      </button>
+    ))}
+  </div>
+  </div>
+
+  {proyectos.map((p, i) => {
+    const d = p.data;
+    return (
+      <article class:list={['pieza', d.superficie === 'claro' && 'pieza-papel']} data-lado={i === 0 ? 'activa' : 'despues'}>
+        <div class="pieza-texto">
+          <h3 class="pieza-titulo">{d.titulo}</h3>
+          <p class="pieza-resumen">{d.resumen}</p>
+          {d.rol && <p class="pieza-rol"><strong>{sitio.rotuloRol}.</strong> {d.rol}</p>}
+          <ul class="pieza-stack" aria-label={sitio.rotuloStack}>
+            {d.stack.slice(0, 4).map((t: string) => <li>{t}</li>)}
+          </ul>
+          <div class="pieza-enlaces">
+            <a href={urlProyecto(idioma, p.id)} class="boton-sec toque" aria-label={`${sitio.verCaso}: ${d.titulo}`}>
+              {sitio.verCaso} <span class="flecha" aria-hidden="true">→</span>
+            </a>
+            {d.enlace && (
+              <a href={d.enlace} class="enlace-caso toque" target="_blank" rel="noopener">
+                <span class="subrayado">{sitio.verSitio}</span> <span aria-hidden="true">↗</span>
+                <span class="solo-lectores"> ({sitio.nuevaPestana})</span>
+              </a>
+            )}
+          </div>
+        </div>
+
+        <div class="pieza-escena">
+          <Pincelada semilla={88 + i * 9} seco={0.45} cerdas={20} puntos={16} clase="pieza-fondo" />
+          {d.vitrina ? (
+            <div class="equipo">
+              <div class="compu" role="img" aria-label={d.miniaturaAlt}>
+                <div class="compu-barra" aria-hidden="true"><i></i><i></i><i></i>{d.enlace && <span>{dominio(d.enlace)}</span>}</div>
+                <div class="pantalla pantalla-compu" style={`view-transition-name:${nombreTransicion(p.id)}`}>
+                  <div class="cinta">
+                    {cinta(d.vitrina.compu).map((src) => (
+                      <Image src={src} alt="" widths={[640, 960, 1280]} sizes="(min-width: 60rem) 41rem, 88vw" loading="lazy" />
+                    ))}
+                  </div>
+                </div>
+              </div>
+              <div class="celu" aria-hidden="true">
+                <div class="celu-marco">
+                  <div class="pantalla">
+                    <div class="cinta cinta-celu">
+                      {cinta(d.vitrina.celu).map((src) => (
+                        <Image src={src} alt="" widths={[230, 460]} sizes="(min-width: 60rem) 10rem, 24vw" loading="lazy" />
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          ) : (
+            <div class="equipo">
+              {d.carta && (
+                <div class="hoja-carta">
+                  <Image src={d.carta.imagen} alt={d.carta.alt} widths={[520, 900, 1488]} sizes="(min-width: 60rem) 36rem, 80vw" loading="lazy" />
+                </div>
+              )}
+              {d.pasos.length > 0 && (
+                <div class="hoja-flujo">
+                  <p>{d.diagramaRotulo}</p>
+                  <ol>
+                    {d.pasos.map((s, k) => <li style={`--i:${k}`}>{s.titulo}</li>)}
+                  </ol>
+                  <span class="hoja-riel" aria-hidden="true"><span class="hoja-ficha"></span></span>
+                </div>
+              )}
+            </div>
+          )}
+        </div>
+      </article>
+    );
+  })}
+</div>
+
+<script>
+  import { activarVitrina } from './layout/vitrina';
+  activarVitrina();
+</script>

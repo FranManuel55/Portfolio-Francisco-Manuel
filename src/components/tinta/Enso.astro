@@ -1,0 +1,18 @@
+---
+/* Ensō 円相: el círculo zen de un solo trazo. Se estampa al llegar a
+   Contacto: es el cierre del recorrido. */
+import { enso } from '../../lib/pincel';
+
+interface Props {
+  semilla?: number;
+  clase?: string;
+}
+const { semilla = 11, clase = '' } = Astro.props;
+const d = enso(semilla);
+---
+
+<span class:list={['enso', clase]} aria-hidden="true">
+  <svg viewBox="-100 -100 200 200" width="40" height="40" focusable="false">
+    <path d={d} fill="currentColor" />
+  </svg>
+</span>

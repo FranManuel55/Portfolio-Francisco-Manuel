@@ -1,0 +1,22 @@
+# English version of enlaces.yaml: only the labels change.
+
+correo:
+  rotulo: "Email"
+  valor: "fnmanuel55@gmail.com"
+  href: "mailto:fnmanuel55@gmail.com"
+  tipo: correo
+  orden: 1
+
+github:
+  rotulo: "GitHub"
+  valor: "github.com/FranManuel55"
+  href: "https://github.com/FranManuel55"
+  tipo: perfil
+  orden: 2
+
+linkedin:
+  rotulo: "LinkedIn"
+  valor: "linkedin.com/in/francisco-manuel-36342a252"
+  href: "https://www.linkedin.com/in/francisco-manuel-36342a252"
+  tipo: perfil
+  orden: 3

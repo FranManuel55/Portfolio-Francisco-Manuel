@@ -1,0 +1,92 @@
+---
+/* Las ocho herramientas principales como piedras de un jardín zen, y el resto
+   en texto. Los surcos salen de lib/jardin.ts; las ondas están en
+   herramientas.css y la respuesta al mouse en layout/herramientas.ts. */
+import IconoTec from './IconoTec.astro';
+import { ANCHO, ANGOSTO, silueta, surcos, type Jardin } from '../../lib/jardin';
+
+interface Props {
+  grupos: { id: string; rotulo: string; items: string[] }[];
+}
+const { grupos } = Astro.props;
+const principales = grupos.find((g) => g.id === 'principales')!;
+/* El análisis va primero: es el perfil. */
+const analisis = grupos.filter((g) => g.id === 'analisis');
+const resto = grupos.filter((g) => g !== principales && !analisis.includes(g));
+if (principales.items.length !== ANCHO.piedras.length)
+  throw new Error(`El jardín tiene ${ANCHO.piedras.length} piedras y «principales» ${principales.items.length} herramientas: ajustá src/lib/jardin.ts`);
+
+const SOBRA = 0.3;
+const arenas = [
+  { j: ANCHO, clase: 'arena-ancha' },
+  { j: ANGOSTO, clase: 'arena-angosta' },
+];
+const pct = (n: number, de: number) => `${Math.round((n / de) * 10000) / 100}%`;
+const lugar = (j: Jardin, k: number, s: string) => {
+  const { x, y, r } = j.piedras[k];
+  return `--x${s}:${pct(x, j.w)};--y${s}:${pct(y, j.h)};--d${s}:${pct(r * 2, j.w)}`;
+};
+/* en qué orden suelta su onda cada piedra: nunca dos vecinas seguidas */
+const TURNO = [0, 4, 2, 6, 1, 5, 7, 3];
+---
+
+{analisis.map((g) => (
+  <div class="otras otras-antes">
+    <section>
+      <h3 class="otras-rotulo">{g.rotulo}</h3>
+      <ul>
+        {g.items.map((item) => <li><IconoTec nombre={item} />{item}</li>)}
+      </ul>
+    </section>
+  </div>
+))}
+
+<h3 class="solo-lectores">{principales.rotulo}</h3>
+<div class="jardin" data-jardin>
+  <svg class="jardin-luz" width="0" height="0" aria-hidden="true" focusable="false">
+    <radialGradient id="luz-piedra" cx="0.34" cy="0.22" r="0.95">
+      <stop offset="0" stop-color="var(--piedra-luz)" /><stop offset="1" stop-color="var(--piedra-sombra)" />
+    </radialGradient>
+  </svg>
+  {arenas.map(({ j, clase }) => (
+    <svg class:list={['arena', clase]} viewBox={`${-j.w * SOBRA} 0 ${j.w * (1 + 2 * SOBRA)} ${j.h}`} aria-hidden="true" focusable="false">
+      <path d={surcos(j, j.w * SOBRA)} />
+    </svg>
+  ))}
+  <ul>
+    {principales.items.map((item, k) => (
+      <li class="guijarro" style={`--t:${TURNO[k]};${lugar(ANCHO, k, 'a')};${lugar(ANGOSTO, k, 'b')}`}>
+        {/* Las dos primeras corren solas; las otras dos las dispara el mouse.
+             No pueden compartir elemento: con dos animaciones sobre la misma
+             onda, Chrome saca las dos de la placa de video. */}
+        {['sola', 'sola', 'mano', 'mano'].map((de, o) => (
+          <span class:list={['onda', `onda-${de}`]} style={`--o:${o}`}><svg viewBox="-110 -110 220 220" aria-hidden="true" focusable="false"><use href={`#silueta-${k}`} /></svg></span>
+        ))}
+        <div class="roca">
+          <svg class="roca-forma" viewBox="-110 -110 220 220" aria-hidden="true" focusable="false">
+            <defs><path id={`silueta-${k}`} d={silueta(k)} /></defs>
+            <use class="roca-sombra" href={`#silueta-${k}`} transform="translate(5 9)" />
+            <use href={`#silueta-${k}`} fill="url(#luz-piedra)" />
+          </svg>
+          <IconoTec nombre={item} /><span>{item}</span>
+        </div>
+      </li>
+    ))}
+  </ul>
+</div>
+
+<div class="otras">
+  {resto.map((g) => (
+    <section>
+      <h3 class="otras-rotulo">{g.rotulo}</h3>
+      <ul>
+        {g.items.map((item) => <li><IconoTec nombre={item} />{item}</li>)}
+      </ul>
+    </section>
+  ))}
+</div>
+
+<script>
+  import { activarHerramientas } from '../layout/herramientas';
+  activarHerramientas();
+</script>

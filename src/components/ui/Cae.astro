@@ -1,0 +1,12 @@
+---
+/* Texto partido en palabras para que cada una se mueva por su cuenta con el
+   scroll. Los espacios quedan como texto común entre los <span>, así que un
+   lector de pantalla, la búsqueda y el copiar ven la frase entera. */
+interface Props {
+  texto: string;
+}
+const { texto } = Astro.props;
+const palabras = texto.split(/\s+/);
+---
+
+{palabras.map((p, k) => <Fragment>{k > 0 && ' '}<span class="cae" style={`--k:${k}`}><span>{p}</span></span></Fragment>)}

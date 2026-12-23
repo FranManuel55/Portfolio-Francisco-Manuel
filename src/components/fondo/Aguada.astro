@@ -1,0 +1,17 @@
+---
+/* Una aguada: pigmento corrido en agua, detrás del título de una sección.
+   Son dos manchas en dos SVG separados para que giren en contra
+   (constante.css). El color lo pone la clase .con-indigo de la sección. */
+import { mancha } from '../../lib/pincel';
+
+interface Props {
+  semilla?: number;
+}
+const { semilla = 3 } = Astro.props;
+const { nucleo, halo } = mancha(semilla);
+---
+
+<span class="aguada" aria-hidden="true">
+  <svg viewBox="-100 -100 200 200" width="40" height="40" focusable="false"><path d={halo} fill="currentColor" /></svg>
+  <svg viewBox="-100 -100 200 200" width="40" height="40" focusable="false"><path d={nucleo} fill="currentColor" /></svg>
+</span>

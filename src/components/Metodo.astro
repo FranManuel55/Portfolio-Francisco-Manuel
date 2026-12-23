@@ -1,0 +1,90 @@
+---
+/* Cómo trabajo, mostrado con un ejemplo en vez de contado.
+
+   Las mismas cuatro notas recorren los cuatro pasos: sueltas en una charla,
+   ordenadas alrededor de la pregunta, escritas como requerimientos y, al
+   final, cada una es una parte de la pantalla. Cada nota tiene tres caras
+   apiladas y lo único que cambia es dónde está y qué cara se ve.
+
+   El ejemplo sale del caso del Notti (perfil.yaml). Es un dibujo genérico: no
+   imita la app ni muestra datos, y la nota de abajo lo dice.
+
+   La escena es una imagen con texto alternativo; el contenido es la lista de
+   pasos. Los botones nacen deshabilitados y los enciende metodo.ts. */
+import Pincelada from './tinta/Pincelada.astro';
+
+interface Props {
+  rotulo: string;
+  proceso: { titulo: string; texto: string }[];
+  escena: {
+    alt: string;
+    nota: string;
+    pregunta: string;
+    hoja: string;
+    piezas: { dicho: string; requisito: string; pantalla: string }[];
+  };
+}
+const { rotulo, proceso, escena } = Astro.props;
+---
+
+<div class="metodo" data-metodo data-paso="4">
+  <figure class="metodo-figura">
+    <div class="metodo-marco">
+      <div class="escena" role="img" aria-label={escena.alt}>
+        {/* 1 · la charla */}
+        <svg class="telon telon-1" viewBox="0 0 100 74" aria-hidden="true">
+          <path class="globo" d="M12 4 C34 1.5 70 2 88 4.5 C96 6 97.5 12 97.5 27 C97.5 46 96 54 87 56.5 C70 59 45 58.5 31 58 C27 64 21 69 13 71.5 C16.5 67 17.5 62 16.5 57 C6 55 2.5 49 2.5 30 C2.5 12 4 5.5 12 4 Z" />
+        </svg>
+        {/* 2 · la pregunta */}
+        <div class="telon telon-2">
+          <svg viewBox="0 0 100 74" aria-hidden="true">
+            <path class="hilos" d="M27 17 C34 22 38 26 42 30 M73 17 C66 21 62 26 58 30 M27 57 C33 52 38 48 42 44 M73 57 C67 53 62 48 58 44" />
+          </svg>
+          <span class="pregunta">{escena.pregunta}</span>
+        </div>
+        {/* 3 · los requerimientos */}
+        <div class="telon telon-3"><span>{escena.hoja}</span></div>
+        {/* 4 · la pantalla */}
+        <div class="telon telon-4"><span class="telon-barra"><i></i><i></i><i></i></span></div>
+
+        {escena.piezas.map((p, i) => (
+          <div class={`nota nota-${i + 1}`} style={`--i:${i}`}>
+            <div class="cara cara-dicho"><span>{p.dicho}</span></div>
+            <div class="cara cara-req">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 11 C5 13 7 15.5 8 17 C10.5 11 14 6 18 3" /></svg>
+              <span>{p.requisito}</span>
+            </div>
+            <div class="cara cara-pant">
+              <span>{p.pantalla}</span>
+              <svg viewBox="0 0 100 34" preserveAspectRatio="none" aria-hidden="true">
+                {i === 0 && <path d="M0 5 H86 M0 17 H58 M0 29 H72" />}
+                {i === 1 && <path d="M0 29 H100 M14 27 V17 M38 27 V8 M62 27 V13 M86 27 V3" />}
+                {i === 2 && <path d="M0 7 H12 M20 7 H78 M0 27 H12 M20 27 H64" />}
+                {i === 3 && <path d="M0 6 H14 M28 6 H42 M56 6 H70 M84 6 H98 M0 27 H14 M28 27 H42" />}
+              </svg>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+    <figcaption>{escena.nota}</figcaption>
+  </figure>
+
+  <h3 class="solo-lectores">{rotulo}</h3>
+  <ol class="pasos-metodo">
+    {proceso.map((p, i) => (
+      <li style={`--i:${i}`}>
+        <button type="button" class="paso-metodo" disabled>
+          <span class="paso-titulo"><span class="paso-num tabular" aria-hidden="true">{i + 1}</span>{p.titulo}</span>
+          <span class="paso-texto">{p.texto}</span>
+          <Pincelada semilla={50 + i * 7} seco={0.6} filo={2} cerdas={9} puntos={12} clase="paso-trazo" />
+        </button>
+      </li>
+    ))}
+  </ol>
+</div>
+
+<script>
+  import { activarMetodo } from './layout/metodo';
+  activarMetodo();
+</script>

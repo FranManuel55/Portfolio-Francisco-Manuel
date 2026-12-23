@@ -1,0 +1,60 @@
+# Los grupos salen del CV, que es más completo que AGENTS.md.
+# Python NO se lista, como pide AGENTS.md. El CV tampoco lo lista.
+#
+# Prohibido: barras de porcentaje, estrellas, niveles. El agrupamiento ES la
+# jerarquía, y «nivel básico» lo dice con palabras.
+#
+# `principales` son las tablitas colgadas (ocho entran en una vara); el resto
+# va en texto abajo. Para destacar otra, cambiala de grupo.
+
+principales:
+  rotulo: "Principales"
+  orden: 1
+  items:
+    - "TypeScript"
+    - "React"
+    - "Next.js"
+    - "Astro"
+    - "Tailwind CSS"
+    - "SQL"
+    - "Git"
+    - "Figma"
+
+analisis:
+  rotulo: "Análisis"
+  orden: 2
+  items:
+    - "Relevamiento de requerimientos"
+    - "Trato con usuarios no técnicos"
+    - "Procesos de negocio"
+    - "UX"
+
+tambien:
+  rotulo: "También uso"
+  orden: 3
+  items:
+    - "JavaScript"
+    - "HTML"
+    - "CSS"
+    - "Vite"
+    - "SQLite"
+    - "GitHub"
+
+basico:
+  rotulo: "Nivel básico o académico"
+  orden: 4
+  items:
+    - "Docker"
+    - "Postman"
+    - "Cypress"
+    - "VirtualBox"
+    - "Java"
+    - "C++"
+    - "Redes"
+
+idiomas:
+  rotulo: "Idiomas"
+  orden: 5
+  items:
+    - "Español nativo"
+    - "Inglés intermedio"

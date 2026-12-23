@@ -1,0 +1,89 @@
+/* ===========================================================================
+   MOVIMIENTO CONSTANTE
+   Lo que se mueve solo, sin scroll ni mouse: es un pedido explícito de
+   Francisco (diciembre de 2026) y una excepción a «Nada se mueve solo».
+
+   Reglas para sumar algo acá:
+   - Sólo transform/translate/rotate/scale y opacity, en elementos HTML o en
+     el <svg> de afuera (animar piezas de adentro de un SVG repinta).
+   - Lento y chico. Nada que obligue a leer algo que se está moviendo.
+   - Todo lleva var(--pausa, running): el botón del pie lo frena junto con los
+     pétalos (WCAG 2.2.2). Y con movimiento reducido no existe.
+   =========================================================================== */
+
+/* .lejos la pone pausa.ts en las secciones que no están a la vista. */
+:root[data-animaciones="off"], .lejos { --pausa: paused; }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* PAISAJE */
+  .niebla { animation: deriva 80s linear infinite var(--pausa, running); }
+  .niebla-2 { animation: deriva 52s linear infinite reverse var(--pausa, running); }
+  .alba { animation: respirar 9s ease-in-out infinite alternate var(--pausa, running); }
+
+  /* La bandada cruza la pantalla; cada ave aletea a su ritmo. El retardo
+     negativo la deja ya en vuelo al cargar. */
+  .aves { animation: cruzar 58s linear -22s infinite var(--pausa, running); }
+  .ave { animation: planear 5s ease-in-out var(--d) infinite alternate var(--pausa, running); }
+  .ave svg { animation: aletear var(--v) ease-in-out var(--d) infinite alternate var(--pausa, running); }
+
+  /* AGUA: cada fila corre un dibujo entero y vuelve a empezar igual. */
+  .ola { animation: mecer 4.6s ease-in-out calc(var(--f) * -1.7s) infinite alternate var(--pausa, running); }
+  .ola svg { animation: correr calc(11s + var(--f) * 5s) linear infinite var(--pausa, running); }
+  .ola:nth-child(2) svg { animation-direction: reverse; }
+
+  /* ENSŌ: una vuelta cada dos minutos. */
+  .enso-giro { animation: vuelta 120s linear infinite var(--pausa, running); }
+
+  /* AGUADAS: dos capas que giran en contra, como pigmento en el agua. */
+  .aguada svg { animation: vuelta 70s linear infinite var(--pausa, running); }
+  .aguada svg:last-child { animation: vuelta 95s linear infinite reverse var(--pausa, running); }
+
+  /* PULSOS: lo que está activo hoy (la disponibilidad). */
+  .disponible .punto { position: relative; }
+  .disponible .punto::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: var(--color-abierto);
+    opacity: 0;
+    animation: pulso 2.8s ease-out infinite var(--pausa, running);
+  }
+
+  .mini-flujo span { position: relative; }
+  /* DIAGRAMA: los pasos se encienden en orden, una y otra vez. Va en tinta. */
+  .paso::after, .mini-flujo span::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--color-tinta);
+    opacity: 0;
+    pointer-events: none;
+    animation: turno 8s linear calc(var(--i) * 2s) infinite var(--pausa, running);
+  }
+
+  /* LANDING: un brillo la recorre, como una página cargando. */
+  .esq-cuerpo { position: relative; overflow: clip; }
+  .esq-cuerpo::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(100deg, transparent 35%, color-mix(in oklab, var(--pig, var(--color-tinta)) 26%, transparent) 50%, transparent 65%);
+    transform: translateX(-100%);
+    animation: barrer 5.5s ease-in-out infinite var(--pausa, running);
+  }
+
+}
+
+@keyframes deriva   { to { transform: translateX(-50%); } }
+@keyframes respirar { from { opacity: calc(var(--alba-op) * 0.55); } to { opacity: var(--alba-op); } }
+@keyframes cruzar   { from { transform: translate(-75vw, 0.6rem); } to { transform: translate(75vw, -0.4rem); } }
+@keyframes planear  { to { transform: translateY(9px); } }
+@keyframes aletear  { from { transform: scaleY(1); } to { transform: scaleY(-0.45); } }
+@keyframes mecer    { to { transform: translateY(7px); } }
+@keyframes correr   { to { transform: translateX(96px); } }
+@keyframes vuelta   { to { transform: rotate(1turn); } }
+@keyframes pulso    { from { transform: none; opacity: 0.65; } 75%, to { transform: scale(3.1); opacity: 0; } }
+@keyframes turno    { 0%, 30%, to { opacity: 0; } 8%, 20% { opacity: 0.11; } }
+@keyframes barrer   { 60%, to { transform: translateX(100%); } }
+@keyframes flotar   { from { translate: 0 -4px; } to { translate: 0 4px; } }

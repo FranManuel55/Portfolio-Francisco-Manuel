@@ -1,0 +1,33 @@
+---
+/* Esquema genérico de una landing para comercio: wireframe, no captura.
+   No representa a ningún cliente. Es decorativo (aria-hidden) y lo que dice
+   está en el pie de figura, así que sin CSS queda sólo el texto. */
+interface Props {
+  rotulo: string;
+  nota: string;
+}
+const { rotulo, nota } = Astro.props;
+---
+
+<figure class="esquema">
+  <div class="esquema-ventana" aria-hidden="true">
+    <div class="esq-barra"><i></i><i></i><i></i><span></span></div>
+    <div class="esq-cuerpo">
+      <div class="esq-heroe">
+        <span class="esq-linea larga"></span>
+        <span class="esq-linea media"></span>
+        <span class="esq-boton"></span>
+      </div>
+      <div class="esq-grilla">
+        <span></span><span></span><span></span>
+      </div>
+      <div class="esq-feed">
+        <span></span><span></span><span></span><span></span>
+      </div>
+    </div>
+  </div>
+  <figcaption class="esquema-pie">
+    <strong>{rotulo}</strong>
+    <span>{nota}</span>
+  </figcaption>
+</figure>

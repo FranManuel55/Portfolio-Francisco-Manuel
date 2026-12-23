@@ -1,0 +1,161 @@
+---
+/* La escena del héroe: sol bermellón, ola de Hokusai recortada y pétalos.
+
+   Son tres planos separados para que haya profundidad de verdad: al bajar, el
+   sol se pone detrás de la ola (movimiento.css, acoplado al scroll) y con el
+   mouse cada plano se corre distinto.
+
+   La ola es «Bajo la ola de Kanagawa», de Katsushika Hokusai, dominio público
+   (The Met, objeto 45434), sin el cielo.
+
+   Los pétalos no caen solos para siempre: tienen una energía que se gasta. Al
+   cargar hay una ráfaga que se apaga, y después sólo los mueve tu scroll o tu
+   mouse. En reposo no se dibuja ningún cuadro. Van DETRÁS del texto. */
+import { Image } from 'astro:assets';
+import ola from '../../assets/arte/ola-recortada.webp';
+---
+
+<div class="escena" data-escena aria-hidden="true">
+  <div class="escena-sol"><span></span></div>
+  <div class="escena-ola">
+    <Image
+      src={ola}
+      alt=""
+      widths={[800, 1300, 2000]}
+      sizes="(min-width: 60rem) 84vw, 150vw"
+      quality={72}
+      loading="eager"
+      fetchpriority="high"
+    />
+  </div>
+  <canvas class="escena-petalos" data-petalos></canvas>
+</div>
+
+<script>
+  const escena = document.querySelector<HTMLElement>('[data-escena]');
+  const lienzo = document.querySelector<HTMLCanvasElement>('[data-petalos]');
+  const ctx = lienzo?.getContext('2d');
+
+  if (escena && lienzo && ctx) {
+    const reducido = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const mouse = window.matchMedia('(hover: hover) and (pointer: fine)');
+
+    type Petalo = {
+      x: number; y: number; tam: number; vy: number; vx: number;
+      giro: number; vGiro: number; vuelta: number; vVuelta: number; tono: number;
+    };
+    const rnd = (a: number, b: number) => a + Math.random() * (b - a);
+    let ancho = 0;
+    let alto = 0;
+    /* Zona libre de texto: a la derecha en escritorio, abajo en celular. */
+    let minX = 0;
+    let minY = 0;
+    let petalos: Petalo[] = [];
+    let raf = 0;
+    let ultimo = 0;
+    let energia = 1.6; // la ráfaga de entrada
+    let scrollPrevio = window.scrollY;
+
+    const crear = (arriba: boolean): Petalo => ({
+      x: rnd(minX, ancho * 1.05),
+      y: arriba ? minY - 20 : rnd(minY, 0.95 * alto),
+      tam: rnd(8, 17),
+      vy: rnd(26, 60), vx: rnd(-34, -8),
+      giro: rnd(0, 6.28), vGiro: rnd(-1, 1),
+      vuelta: rnd(0, 6.28), vVuelta: rnd(0.6, 1.8),
+      tono: Math.random(),
+    });
+
+    function dibujar(): void {
+      ctx!.clearRect(0, 0, ancho, alto);
+      for (const p of petalos) {
+        const t = p.tam;
+        /* se desvanecen antes de llegar al texto */
+        const visible = Math.max(0, Math.min(1, (p.x - minX) / 140)) * Math.max(0, Math.min(1, (p.y - minY + 20) / 60));
+        if (!visible) continue;
+        ctx!.save();
+        ctx!.translate(p.x, p.y);
+        ctx!.rotate(p.giro);
+        ctx!.scale(Math.max(0.2, Math.abs(Math.cos(p.vuelta))), 1);
+        ctx!.fillStyle = `rgba(${246 - p.tono * 10}, ${196 + p.tono * 26}, ${186 + p.tono * 24}, ${(0.55 + p.tono * 0.35) * visible})`;
+        ctx!.beginPath();
+        ctx!.moveTo(0, t * 0.5);
+        ctx!.bezierCurveTo(-t * 0.62, t * 0.1, -t * 0.42, -t * 0.52, 0, -t * 0.36);
+        ctx!.bezierCurveTo(t * 0.42, -t * 0.52, t * 0.62, t * 0.1, 0, t * 0.5);
+        ctx!.fill();
+        ctx!.restore();
+      }
+    }
+
+    function cuadro(ahora: number): void {
+      const dt = Math.min((ahora - ultimo) / 1000, 0.05);
+      ultimo = ahora;
+      energia *= Math.exp(-dt * 0.55);
+      const e = Math.min(energia, 3);
+      for (const p of petalos) {
+        p.y += p.vy * e * dt;
+        p.x += (p.vx + Math.sin(p.vuelta) * 14) * e * dt;
+        p.giro += p.vGiro * e * dt;
+        p.vuelta += p.vVuelta * e * dt;
+        if (p.y > alto + 20 || p.x < minX - 20) Object.assign(p, crear(true));
+      }
+      dibujar();
+      /* gastada la energía, se posan y se deja de dibujar */
+      raf = energia > 0.03 && !document.hidden ? requestAnimationFrame(cuadro) : 0;
+    }
+
+    function soplar(cuanto: number): void {
+      if (reducido.matches) return;
+      energia = Math.min(energia + cuanto, 3);
+      if (!raf) {
+        ultimo = performance.now();
+        raf = requestAnimationFrame(cuadro);
+      }
+    }
+
+    function medir(): void {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      ancho = escena!.clientWidth;
+      alto = escena!.clientHeight;
+      lienzo!.width = Math.round(ancho * dpr);
+      lienzo!.height = Math.round(alto * dpr);
+      ctx!.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const angosto = window.innerWidth < 960;
+      minX = angosto ? -140 : ancho * 0.46;
+      minY = angosto ? alto - ancho * 0.75 : -20;
+      petalos = Array.from({ length: ancho < 768 ? 10 : 20 }, () => crear(false));
+      dibujar();
+    }
+
+    medir();
+    soplar(0);
+
+    /* Sólo cambia el ancho: en celular la barra del navegador cambia el alto
+       a cada rato y no hay que volver a sortear los pétalos. */
+    let anchoPrevio = window.innerWidth;
+    window.addEventListener('resize', () => {
+      if (window.innerWidth === anchoPrevio) return;
+      anchoPrevio = window.innerWidth;
+      medir();
+    }, { passive: true });
+
+    window.addEventListener('scroll', () => {
+      const d = Math.abs(window.scrollY - scrollPrevio);
+      scrollPrevio = window.scrollY;
+      if (window.scrollY < window.innerHeight) soplar(Math.min(d / 260, 0.4));
+    }, { passive: true });
+
+    /* Profundidad con el mouse: cada plano lee --mx/--my y se corre distinto. */
+    const heroe = escena.parentElement!;
+    let pedido = 0;
+    heroe.addEventListener('pointermove', (e) => {
+      if (pedido || reducido.matches || !mouse.matches) return;
+      pedido = requestAnimationFrame(() => {
+        pedido = 0;
+        escena!.style.setProperty('--mx', (e.clientX / window.innerWidth - 0.5).toFixed(3));
+        escena!.style.setProperty('--my', (e.clientY / window.innerHeight - 0.5).toFixed(3));
+        soplar(0.02);
+      });
+    }, { passive: true });
+  }
+</script>

@@ -1,0 +1,84 @@
+---
+/* Los dibujos del camino: objetos genéricos en papel, uno por experiencia.
+   Todos se apoyan en la base de la caja (240 × 200). Cada .pz es una pieza que
+   cae en su lugar en el orden --j (camino.css). Decorativos: aria-hidden. */
+import Torii from './Torii.astro';
+
+interface Props {
+  tipo: 'libros' | 'agenda' | 'casa' | 'web' | 'estante' | 'torii';
+}
+const { tipo } = Astro.props;
+const j = (n: number) => `--j:${n}`;
+---
+
+<div class={`dibujo dibujo-${tipo}`} aria-hidden="true">
+  {tipo === 'torii' ? (
+    <span class="pz" style={j(0)}><Torii /></span>
+  ) : (
+    <svg viewBox="0 0 240 200" focusable="false">
+      {/* cinco libros: uno por año de carrera; el quinto, con el señalador puesto */}
+      {tipo === 'libros' && (
+        <Fragment>
+          <g class="pz" style={j(0)}><rect class="az" x="26" y="170" width="176" height="30" rx="3" /><path class="hilo" d="M44 170V200M52 170V200" /></g>
+          <g class="pz" style={j(1)}><rect class="pp" x="42" y="141" width="150" height="29" rx="3" /><path class="raya" d="M60 156H128" /></g>
+          <g class="pz" style={j(2)}><rect class="ar" x="30" y="113" width="164" height="28" rx="3" /><path class="raya" d="M168 113V141M176 113V141" /></g>
+          <g class="pz" style={j(3)}><rect class="ac" x="48" y="84" width="140" height="29" rx="3" /><path class="hilo" d="M64 99H112" /></g>
+          <g class="pz" style={j(4)}><path class="se" d="M150 78V116L156 110L162 116V78Z" /><rect class="pp" x="38" y="55" width="152" height="29" rx="3" transform="rotate(-3 114 70)" /><path class="raya" d="M58 73L108 70.500" /></g>
+        </Fragment>
+      )}
+      {/* la agenda del consultorio */}
+      {tipo === 'agenda' && (
+        <Fragment>
+          <g class="pz" style={j(0)}>
+            <rect class="pp" x="34" y="36" width="160" height="164" rx="5" /><path class="az" d="M34 41a5 5 0 0 1 5-5H189a5 5 0 0 1 5 5V68H34Z" />
+            <path class="aro" d="M66 26V46M98 26V46M130 26V46M162 26V46" />
+          </g>
+          {[0, 1, 2, 3].map((f) => (
+            <g class="pz" style={j(f + 1)}>
+              {[0, 1, 2, 3].map((c) => <rect class={[1, 6, 7, 12].includes(f * 4 + c) ? 'ac' : 'ar'} x={50 + c * 34} y={82 + f * 28} width="26" height="19" rx="2" />)}
+            </g>
+          ))}
+          <path class="tilde pz" style={j(5)} d="M88 91L95 98L108 84M122 119L129 126L142 112M156 119L163 126L176 112M54 175L61 182L74 168" />
+        </Fragment>
+      )}
+      {/* la casa del huésped; el mensaje va aparte porque flota */}
+      {tipo === 'casa' && (
+        <Fragment>
+          <g class="pz" style={j(0)}><rect class="pp" x="42" y="104" width="132" height="96" /></g>
+          <g class="pz" style={j(1)}><rect class="ar" x="136" y="58" width="16" height="40" /><path class="az" d="M26 110L108 46L190 110Z" /></g>
+          <g class="pz" style={j(2)}><rect class="ac" x="58" y="124" width="28" height="28" /><path class="hilo" d="M72 124V152M58 138H86" /></g>
+          <g class="pz" style={j(3)}><rect class="ac" x="130" y="124" width="28" height="28" /><path class="hilo" d="M144 124V152M130 138H158" /></g>
+          <g class="pz" style={j(4)}><path class="az" d="M94 200V158a14 14 0 0 1 28 0V200Z" /><circle class="pp" cx="115" cy="178" r="2.500" /></g>
+        </Fragment>
+      )}
+      {/* una página que se arma por bloques */}
+      {tipo === 'web' && (
+        <Fragment>
+          <g class="pz" style={j(0)}><rect class="az" x="14" y="38" width="204" height="150" rx="7" /><rect class="pp" x="22" y="58" width="188" height="122" /><circle class="pp" cx="27" cy="48" r="3" /><circle class="pp" cx="38" cy="48" r="3" /><circle class="pp" cx="49" cy="48" r="3" /><path class="ar" d="M0 188H232L224 200H8Z" /></g>
+          <g class="pz" style={j(1)}><path class="raya" d="M34 76H92M34 88H108M34 100H76" /></g>
+          <g class="pz" style={j(2)}><rect class="ac" x="128" y="68" width="70" height="44" rx="2" /></g>
+          <g class="pz" style={j(3)}><rect class="ar" x="34" y="126" width="48" height="42" rx="2" /></g>
+          <g class="pz" style={j(4)}><rect class="ar" x="92" y="126" width="48" height="42" rx="2" /></g>
+          <g class="pz" style={j(5)}><rect class="ar" x="150" y="126" width="48" height="42" rx="2" /></g>
+        </Fragment>
+      )}
+      {/* un estante de insumos: genérico, sin rótulos ni datos */}
+      {tipo === 'estante' && (
+        <Fragment>
+          <g class="pz" style={j(0)}><path class="ar" d="M20 24H28V200H20ZM204 24H212V200H204ZM20 74H212V81H20ZM20 133H212V140H20ZM20 192H212V199H20Z" /></g>
+          <g class="pz" style={j(1)}><rect class="az" x="38" y="152" width="50" height="40" /><rect class="pp" x="50" y="164" width="26" height="13" /><rect class="pp" x="92" y="146" width="56" height="46" /><path class="raya" d="M102 160H138M102 170H124" /></g>
+          <g class="pz" style={j(2)}><rect class="ac" x="154" y="156" width="42" height="36" /><rect class="pp" x="164" y="166" width="22" height="12" /></g>
+          <g class="pz" style={j(3)}>{[42, 60, 78, 96].map((x, k) => <Fragment><path class="pp" d={`M${x} 95H${x + 12}V127a6 6 0 0 1-12 0Z`} /><path class="az" d={`M${x + 2} ${108 + (k % 3) * 5}H${x + 10}V126a4 4 0 0 1-8 0Z`} /></Fragment>)}<rect class="ac" x="36" y="112" width="78" height="5" /></g>
+          <g class="pz" style={j(4)}><path class="pp" d="M138 96H154V104L162 112V133H130V112L138 104Z" /><rect class="ac" x="130" y="116" width="32" height="11" /><path class="pp" d="M174 102H188V109L194 115V133H168V115L174 109Z" /><rect class="az" x="168" y="118" width="26" height="9" /></g>
+          <g class="pz" style={j(5)}><rect class="pp" x="40" y="38" width="62" height="36" /><path class="raya" d="M50 50H86M50 60H72" /><rect class="az" x="108" y="46" width="36" height="28" /><rect class="pp" x="152" y="34" width="42" height="40" /><path class="raya" d="M162 48H184" /></g>
+        </Fragment>
+      )}
+    </svg>
+  )}
+  {tipo === 'casa' && (
+    <span class="mensaje"><svg viewBox="0 0 70 52" focusable="false"><path class="pp" d="M6 2H64a4 4 0 0 1 4 4V34a4 4 0 0 1-4 4H24L12 50V38H6a4 4 0 0 1-4-4V6a4 4 0 0 1 4-4Z" /><path class="raya" d="M14 15H56M14 26H42" /></svg></span>
+  )}
+  {tipo === 'web' && (
+    <svg class="flecha-raton" viewBox="0 0 24 32" focusable="false"><path class="pp" d="M2 2L22 20H12.500L18 30L13 32L8 22L2 27Z" /></svg>
+  )}
+</div>

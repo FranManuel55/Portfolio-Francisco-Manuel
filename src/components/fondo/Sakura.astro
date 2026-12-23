@@ -1,0 +1,100 @@
+---
+/* Pétalos de sakura cayendo sobre toda la página, por delante y translúcidos.
+
+   Van en un canvas y no como elementos del DOM: es una sola capa. El dibujo
+   está en petalos.ts y corre en un worker para no ocupar la página.
+
+   El scroll los empuja: es la única parte acoplada a tu acción.
+
+   Presupuesto:
+   - Se detiene con la pestaña en segundo plano.
+   - Con prefers-reduced-motion no dibuja nada y el canvas queda vacío.
+   - Se pausa desde el pie y la elección se recuerda (WCAG 2.2.2: lo que se
+     mueve solo tiene que poder frenarse).
+   - Cantidad según el ancho: menos en celular.
+   - aria-hidden: no transmite información.
+*/
+---
+
+<canvas class="sakura" data-sakura aria-hidden="true"></canvas>
+
+<style>
+  .sakura {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    pointer-events: none;
+  }
+</style>
+
+<script>
+  import { crearPetalos, type Orden } from './petalos';
+
+  let lienzo = document.querySelector<HTMLCanvasElement>('[data-sakura]');
+  if (lienzo) {
+    const raiz = document.documentElement;
+    const reducido = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+    let mandar: (o: Orden) => void;
+    if ('transferControlToOffscreen' in lienzo && 'Worker' in window) {
+      const obrero = new Worker(new URL('./petalos.worker.ts', import.meta.url), { type: 'module' });
+      const suelto = lienzo.transferControlToOffscreen();
+      obrero.postMessage({ tipo: 'lienzo', lienzo: suelto }, [suelto]);
+      mandar = (o) => obrero.postMessage(o);
+      /* Si el worker no llega a cargar, el canvas ya entregado no sirve más:
+         va uno nuevo y se dibuja en la página. */
+      obrero.onerror = () => {
+        const otro = document.createElement('canvas');
+        otro.className = 'sakura';
+        for (const a of lienzo!.attributes) otro.setAttribute(a.name, a.value);
+        lienzo!.replaceWith(otro);
+        lienzo = otro;
+        mandar = crearPetalos(otro);
+        tema();
+        medir();
+        segun();
+      };
+    } else {
+      mandar = crearPetalos(lienzo);
+    }
+
+    const medir = () =>
+      mandar({ tipo: 'medir', ancho: window.innerWidth, alto: window.innerHeight, dpr: Math.min(window.devicePixelRatio || 1, 2) });
+    const tema = () => mandar({ tipo: 'tema', claro: raiz.dataset.theme === 'light' });
+    /* data-animaciones lo estampa el <head> y lo cambia el botón del pie. En
+       pausa quedan quietos donde están; con movimiento reducido no hay. */
+    const segun = () => {
+      if (reducido.matches) mandar({ tipo: 'borrar' });
+      else mandar({ tipo: 'andar', si: !document.hidden && raiz.dataset.animaciones !== 'off' });
+    };
+
+    tema();
+    medir();
+    segun();
+
+    new MutationObserver(tema).observe(raiz, { attributeFilter: ['data-theme'] });
+    new MutationObserver(segun).observe(raiz, { attributeFilter: ['data-animaciones'] });
+    document.addEventListener('visibilitychange', segun);
+    reducido.addEventListener('change', () => {
+      medir();
+      segun();
+    });
+
+    let previo = window.scrollY;
+    window.addEventListener('scroll', () => {
+      mandar({ tipo: 'scroll', d: window.scrollY - previo });
+      previo = window.scrollY;
+    }, { passive: true });
+
+    let espera: number;
+    window.addEventListener('resize', () => {
+      clearTimeout(espera);
+      espera = window.setTimeout(() => {
+        medir();
+        segun();
+      }, 200);
+    }, { passive: true });
+  }
+</script>

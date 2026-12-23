@@ -1,0 +1,27 @@
+---
+/* El agua al pie de la cordillera: tres filas de seigaiha (青海波), el dibujo
+   tradicional de olas en escamas. Cada fila corre en un sentido
+   (constante.css); el dibujo mide 96 px y se mueve justo eso, así que el
+   recorrido se cierra sin salto. La fila 0 es la de adelante. */
+const filas = [
+  { f: 2, carga: '10%' },
+  { f: 1, carga: '17%' },
+  { f: 0, carga: '25%' },
+];
+---
+
+<div class="oleaje" aria-hidden="true">
+  {filas.map(({ f, carga }) => (
+    <div class="ola" style={`--f:${f};--carga:${carga}`}>
+      <svg width="160" height="76" focusable="false">
+        <defs>
+          <pattern id={`ola${f}`} width="96" height="76" patternUnits="userSpaceOnUse" x={f % 2 ? 48 : 0}>
+            <path class="ola-fondo" d="M0 50A48 48 0 0 1 96 50V76H0Z" />
+            <path class="ola-linea" d="M1 50A47 47 0 0 1 95 50M13 50A35 35 0 0 1 83 50M25 50A23 23 0 0 1 71 50M37 50A11 11 0 0 1 59 50" />
+          </pattern>
+        </defs>
+        <rect width="100%" height="76" fill={`url(#ola${f})`} />
+      </svg>
+    </div>
+  ))}
+</div>

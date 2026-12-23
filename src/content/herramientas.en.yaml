@@ -1,0 +1,53 @@
+# English version of herramientas.yaml. Product names stay as they are.
+
+principales:
+  rotulo: "Main tools"
+  orden: 1
+  items:
+    - "TypeScript"
+    - "React"
+    - "Next.js"
+    - "Astro"
+    - "Tailwind CSS"
+    - "SQL"
+    - "Git"
+    - "Figma"
+
+analisis:
+  rotulo: "Analysis"
+  orden: 2
+  items:
+    - "Requirements gathering"
+    - "Working with non-technical users"
+    - "Business processes"
+    - "UX"
+
+tambien:
+  rotulo: "I also use"
+  orden: 3
+  items:
+    - "JavaScript"
+    - "HTML"
+    - "CSS"
+    - "Vite"
+    - "SQLite"
+    - "GitHub"
+
+basico:
+  rotulo: "Basic or academic level"
+  orden: 4
+  items:
+    - "Docker"
+    - "Postman"
+    - "Cypress"
+    - "VirtualBox"
+    - "Java"
+    - "C++"
+    - "Networking"
+
+idiomas:
+  rotulo: "Languages"
+  orden: 5
+  items:
+    - "Native Spanish"
+    - "Intermediate English"

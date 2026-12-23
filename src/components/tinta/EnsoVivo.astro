@@ -1,0 +1,156 @@
+---
+/* Un ensō que se pinta en vivo, cerda por cerda, y queda como marco de lo
+   que se le ponga adentro (los datos del legajo).
+
+   Es un canvas y no un SVG animado porque lo que da vida al trazo son cien
+   cerdas que se van quedando sin tinta cada una a su ritmo. Se dibuja una
+   sola vez al cargar (1,5 s) y se detiene: en reposo no gasta nada. Con
+   movimiento reducido aparece terminado, y sin JavaScript queda el ensō
+   calculado en el build. El color sale de `color`, así que sigue al tema. */
+import { enso } from '../../lib/pincel';
+const d = enso(11);
+---
+
+<div class="enso-vivo" data-enso>
+  <svg class="enso-fijo" viewBox="-100 -100 200 200" width="40" height="40" aria-hidden="true" focusable="false">
+    <path d={d} fill="currentColor" />
+  </svg>
+  <div class="enso-giro" aria-hidden="true"><canvas class="enso-lienzo"></canvas></div>
+  <div class="enso-dentro"><slot /></div>
+</div>
+
+<script>
+  const raiz = document.querySelector<HTMLElement>('[data-enso]');
+  const lienzo = raiz?.querySelector('canvas');
+  const ctx = lienzo?.getContext('2d');
+
+  if (raiz && lienzo && ctx) {
+    raiz.classList.add('vivo'); // oculta el SVG de respaldo
+    const reducido = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+    /* azar con semilla: el trazo es siempre el mismo, también al redibujar */
+    const sembrar = (s: number) => () => {
+      s = (s + 0x6d2b79f5) | 0;
+      let t = Math.imul(s ^ (s >>> 15), s | 1);
+      t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+    const rnd = sembrar(7);
+    const CERDAS = 120;
+    const cerdas = Array.from({ length: CERDAS }, (_, i) => {
+      const o = (i / (CERDAS - 1)) * 2 - 1;
+      return {
+        o: o + (rnd() - 0.5) * 0.03,
+        carga: 0.62 + rnd() * 0.75 - Math.abs(o) * 0.14,
+        alfa: 0.45 + rnd() * 0.55,
+        ancho: 0.7 + rnd() * 1.5,
+        demora: rnd() * 0.012 + Math.abs(o) ** 3 * 0.018,
+        f1: 9 + rnd() * 16, p1: rnd() * 6.28,
+        f2: 34 + rnd() * 50, p2: rnd() * 6.28,
+      };
+    });
+    /* El pincel va cargado con dos tintas: algunas cerdas del borde de afuera
+       llevan bermellón y aparecen como vetas. */
+    const mezcla = sembrar(23);
+    const vetas = cerdas.map((x) => x.o > 0.5 && mezcla() < 0.35);
+    const gotas = Array.from({ length: 16 }, () => ({
+      a: rnd() * 0.6 - 0.12, r: 0.83 + rnd() * 0.3, t: 0.6 + rnd() * 2.4,
+    }));
+
+    const DESDE = -2.15;
+    const VUELTA = 5.75;
+    const PASOS = 520;
+    let lado = 0;
+    let hecho = 0;
+    let raf = 0;
+    let color = '#fff';
+    let bermellon = '#E8734A';
+
+    function tramo(desde: number, hasta: number): void {
+      const c = lado / 2;
+      const R = lado * 0.415;
+      const W = lado * 0.105;
+      ctx!.lineCap = 'butt';
+      for (let k = desde; k < hasta; k++) {
+        const t = k / PASOS;
+        const t2 = (k + 1.6) / PASOS;
+        /* apoya, afloja y se levanta */
+        const presion = Math.min(1, 0.55 + t / 0.07) * (1 - 0.5 * t ** 1.3) * (1 + 0.07 * Math.sin(t * 11));
+        const w = W * presion;
+        const a = DESDE + t * VUELTA;
+        const b = DESDE + t2 * VUELTA;
+        const deriva = R * (1 + 0.02 * Math.sin(a * 2 + 0.6) - 0.035 * t);
+        for (let i = 0; i < CERDAS; i++) {
+          const x = cerdas[i];
+          if (t < x.demora) continue;
+          const ruido = Math.sin(t * x.f1 + x.p1) * 0.26 + Math.sin(t * x.f2 + x.p2) * 0.1;
+          const tinta = x.carga + ruido - t * 0.98;
+          if (tinta <= 0) continue;
+          const r = deriva + (x.o * w) / 2;
+          ctx!.strokeStyle = vetas[i] ? bermellon : color;
+          ctx!.globalAlpha = x.alfa * Math.min(1, tinta * 3.2);
+          ctx!.lineWidth = Math.max(0.5, (w / CERDAS) * 2 * x.ancho);
+          ctx!.beginPath();
+          ctx!.moveTo(c + Math.cos(a) * r, c + Math.sin(a) * r);
+          ctx!.lineTo(c + Math.cos(b) * r, c + Math.sin(b) * r);
+          ctx!.stroke();
+        }
+      }
+      if (desde === 0) {
+        ctx!.fillStyle = color;
+        for (const g of gotas) {
+          ctx!.globalAlpha = 0.7;
+          ctx!.beginPath();
+          ctx!.arc(c + Math.cos(DESDE + g.a) * R * g.r, c + Math.sin(DESDE + g.a) * R * g.r, (g.t * lado) / 560, 0, 7);
+          ctx!.fill();
+        }
+      }
+      ctx!.globalAlpha = 1;
+    }
+
+    function preparar(): void {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      lado = raiz!.clientWidth;
+      lienzo!.width = lienzo!.height = Math.round(lado * dpr);
+      ctx!.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const estilo = getComputedStyle(raiz!);
+      color = estilo.color;
+      bermellon = estilo.getPropertyValue('--color-bermellon').trim() || bermellon;
+    }
+    /* Cambio de tema o de tamaño: se redibuja entero, sin animar. */
+    function completo(): void {
+      cancelAnimationFrame(raf);
+      preparar();
+      tramo(0, PASOS);
+      hecho = PASOS;
+    }
+
+    if (reducido.matches) completo();
+    else {
+      preparar();
+      let inicio = 0;
+      const pintar = (ahora: number): void => {
+        inicio ||= ahora + 260;
+        const x = Math.max(0, Math.min(1, (ahora - inicio) / 1500));
+        const suave = x < 0.5 ? 2 * x * x : 1 - (-2 * x + 2) ** 2 / 2;
+        const hasta = Math.round(suave * PASOS);
+        if (hasta > hecho) {
+          tramo(hecho, hasta);
+          hecho = hasta;
+        }
+        if (x < 1) raf = requestAnimationFrame(pintar);
+      };
+      raf = requestAnimationFrame(pintar);
+    }
+
+    /* Si el navegador pierde el contexto gráfico, se vuelve a dibujar. */
+    lienzo.addEventListener('contextrestored', completo);
+    new MutationObserver(completo).observe(document.documentElement, { attributeFilter: ['data-theme'] });
+    let previo = raiz.clientWidth;
+    new ResizeObserver(() => {
+      if (Math.abs(raiz.clientWidth - previo) < 2) return;
+      previo = raiz.clientWidth;
+      completo();
+    }).observe(raiz);
+  }
+</script>

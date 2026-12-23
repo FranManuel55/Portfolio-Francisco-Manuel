@@ -1,0 +1,21 @@
+---
+interface Props {
+  sitio: { nombre: string; piePie: string; volverArriba: string; movActivo: string; movPausado: string };
+}
+const { sitio } = Astro.props;
+---
+
+<footer class="pie">
+  <div class="contenedor pie-fila">
+    <p>{sitio.nombre} · {sitio.piePie}</p>
+    <button type="button" class="subir toque pausar" data-pausa data-activo={sitio.movActivo} data-pausado={sitio.movPausado} hidden>
+      {sitio.movActivo}
+    </button>
+    <a href="#contenido" class="subir toque">{sitio.volverArriba} <span aria-hidden="true">↑</span></a>
+  </div>
+</footer>
+
+<script>
+  import { activarPausa } from './pausa';
+  activarPausa();
+</script>

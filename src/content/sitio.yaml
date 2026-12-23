@@ -1,0 +1,214 @@
+# Rótulos de interfaz y metadatos del <head>.
+# Ningún componente .astro lleva una frase escrita a mano: la fase 3 se
+# redacta tocando este archivo, sin abrir un .astro.
+general:
+  titulo: "Francisco Manuel — Análisis de sistemas"
+  descripcion: "Estudiante de 5.º año de Ingeniería en Sistemas de Información (UTN FRM, Mendoza). Me interesa una pasantía o un puesto de analista de sistemas. Hice con un compañero el sistema de stock del servicio de Microbiología del Hospital Notti."
+  nombre: "Francisco Manuel"
+  saltoContenido: "Saltar al contenido"
+  temaClaro: "Claro"
+  temaOscuro: "Oscuro"
+  temaRotulo: "Modo oscuro"
+  movRotulo: "Movimiento del fondo"
+  movActivo: "Pausar animaciones"
+  movPausado: "Reanudar animaciones"
+  piePie: "Mendoza, Argentina"
+
+  # Acciones
+  # «Perfil analista» describe la orientación, no un título.
+  heroePerfil: "Estudiante de Ingeniería en Sistemas · Perfil analista"
+  heroeEstado: "Disponible para pasantía o puesto"
+  botonCv: "Descargar CV (PDF)"
+  botonEscribime: "Escribime"
+
+  rotuloProceso: "Cómo trabajo"
+  rotuloCifras: "En pocas palabras"
+
+  contactoTitulo: "¿Buscás un analista de sistemas?"
+  contactoBajada: "Me interesa una pasantía o un puesto. Escribime y charlamos."
+
+  # Los seis bloques del caso de la fase 4
+  rotuloProblema: "Problema"
+  rotuloRelevamiento: "Relevamiento"
+  rotuloRequerimientos: "Requerimientos"
+  rotuloDecision: "Decisión"
+  rotuloSolucion: "Solución"
+  rotuloResultado: "Resultado"
+  rotuloRol: "Mi rol"
+  rotuloStack: "Stack"
+
+  # Navegación. El ordinal y el ancla van con cada rótulo porque son la misma
+  # decisión: si se reordenan las secciones, se reordena esta lista y nada más.
+  nav:
+    - href: "#inicio"
+      ordinal: "01"
+      rotulo: "Inicio"
+    - href: "#proyectos"
+      ordinal: "02"
+      rotulo: "Proyectos"
+    - href: "#sobre-mi"
+      ordinal: "03"
+      rotulo: "Sobre mí"
+    - href: "#experiencia"
+      ordinal: "04"
+      rotulo: "Experiencia"
+    - href: "#herramientas"
+      ordinal: "05"
+      rotulo: "Herramientas"
+    - href: "#contacto"
+      ordinal: "06"
+      rotulo: "Contacto"
+
+  # Rótulos de interfaz de la portada
+  rotuloSecciones: "Secciones"
+  rotuloInicio: "Inicio"
+  rotuloFicha: "Ficha"
+  menu: "Menú"
+  secciones:
+    proyectos: "Proyectos"
+    sobreMi: "Sobre mí"
+    experiencia: "Experiencia"
+    herramientas: "Herramientas"
+    contacto: "Contacto"
+  meses: ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"]
+  rangoA: "a"
+  actualidad: "actualidad"
+  hoy: "hoy"
+  egreso: "Egreso estimado"
+  experienciaFrase: "Primero la gente, después los sistemas."
+  creditoAntes: "Obras de Katsushika Hokusai y Matsumura Goshun. Colección de"
+  creditoDespues: ", dominio público (CC0)."
+  volverArriba: "Volver arriba"
+
+  # Enlace a la versión en inglés. El rótulo va en el idioma de destino.
+  idiomaOtroHref: "/en/"
+  idiomaOtroLang: "en"
+  idiomaOtroRotulo: "EN"
+  idiomaOtroNombre: "Read in English"
+
+  # Proyectos: tarjetas y páginas de cada uno
+  verProyecto: "Ver proyecto"
+  verCaso: "Ver el caso"
+  verSitio: "Ver sitio"
+  verRepo: "Ver repositorio"
+  volverProyectos: "Todos los proyectos"
+  rotuloEquipo: "Equipo"
+  rotuloGaleria: "Capturas"
+  rotuloCarta: "La carta"
+  rotuloOtrosProyectos: "Otros proyectos"
+  nuevaPestana: "se abre en una pestaña nueva"
+  rotuloEstado: "Estado"
+  rotuloPeriodo: "Período"
+  categorias:
+    institucional: "Institucional"
+    facultad: "Facultad"
+    cliente: "Cliente"
+
+  # 404
+  errorTitulo: "Esta página no existe."
+  errorLinea: "El enlace está mal escrito o la página se movió."
+  errorVolver: "Volver al inicio"
+
+# ---------------------------------------------------------------------------
+# English version (/en/). Translated from the Spanish entry above: same facts,
+# nothing added. The CV is only in Spanish, and the button says so.
+# ---------------------------------------------------------------------------
+en:
+  titulo: "Francisco Manuel — Systems Analysis"
+  descripcion: "5th-year Information Systems Engineering student (UTN FRM, Mendoza, Argentina). Interested in an internship or a systems analyst position. Together with a classmate, I built the inventory system used by the Microbiology department at Hospital Notti."
+  nombre: "Francisco Manuel"
+  saltoContenido: "Skip to content"
+  temaClaro: "Light"
+  temaOscuro: "Dark"
+  temaRotulo: "Dark mode"
+  movRotulo: "Background motion"
+  movActivo: "Pause animations"
+  movPausado: "Resume animations"
+  piePie: "Mendoza, Argentina"
+
+  heroePerfil: "Systems Engineering student · Focused on analysis"
+  heroeEstado: "Available for an internship or a job"
+  botonCv: "Download CV (PDF, in Spanish)"
+  botonEscribime: "Email me"
+
+  rotuloProceso: "How I work"
+  rotuloCifras: "At a glance"
+
+  contactoTitulo: "Looking for a systems analyst?"
+  contactoBajada: "I'm after an internship or a job. Email me and let's talk."
+
+  rotuloProblema: "Problem"
+  rotuloRelevamiento: "Requirements gathering"
+  rotuloRequerimientos: "Requirements"
+  rotuloDecision: "Decision"
+  rotuloSolucion: "Solution"
+  rotuloResultado: "Outcome"
+  rotuloRol: "My role"
+  rotuloStack: "Stack"
+
+  nav:
+    - href: "#inicio"
+      ordinal: "01"
+      rotulo: "Home"
+    - href: "#proyectos"
+      ordinal: "02"
+      rotulo: "Projects"
+    - href: "#sobre-mi"
+      ordinal: "03"
+      rotulo: "About"
+    - href: "#experiencia"
+      ordinal: "04"
+      rotulo: "Experience"
+    - href: "#herramientas"
+      ordinal: "05"
+      rotulo: "Tools"
+    - href: "#contacto"
+      ordinal: "06"
+      rotulo: "Contact"
+
+  rotuloSecciones: "Sections"
+  rotuloInicio: "Home"
+  rotuloFicha: "Profile"
+  menu: "Menu"
+  secciones:
+    proyectos: "Projects"
+    sobreMi: "About me"
+    experiencia: "Experience"
+    herramientas: "Tools"
+    contacto: "Contact"
+  meses: ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
+  rangoA: "to"
+  actualidad: "present"
+  hoy: "today"
+  egreso: "Expected graduation"
+  experienciaFrase: "People first, then systems."
+  creditoAntes: "Artwork by Katsushika Hokusai and Matsumura Goshun. Collection of"
+  creditoDespues: ", public domain (CC0)."
+  volverArriba: "Back to top"
+
+  idiomaOtroHref: "/"
+  idiomaOtroLang: "es"
+  idiomaOtroRotulo: "ES"
+  idiomaOtroNombre: "Leer en español"
+
+  # Proyectos: tarjetas y páginas de cada uno
+  verProyecto: "View project"
+  verCaso: "Read the case"
+  verSitio: "Visit site"
+  verRepo: "View repository"
+  volverProyectos: "All projects"
+  rotuloEquipo: "Team"
+  rotuloGaleria: "Screenshots"
+  rotuloCarta: "The letter"
+  rotuloOtrosProyectos: "More projects"
+  nuevaPestana: "opens in a new tab"
+  rotuloEstado: "Status"
+  rotuloPeriodo: "Period"
+  categorias:
+    institucional: "Institutional"
+    facultad: "University"
+    cliente: "Client"
+
+  errorTitulo: "This page doesn't exist."
+  errorLinea: "The link may be mistyped, or the page may have moved."
+  errorVolver: "Back to home"

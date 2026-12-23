@@ -1,0 +1,54 @@
+# English version of experiencia.yaml. Same dates, same facts.
+
+utn:
+  tipo: formacion
+  rol: "Information Systems Engineering"
+  organizacion: "UTN, Mendoza Regional Faculty"
+  desde: "2020"
+  hasta: null
+  detalle:
+    - "Currently in 5th year."
+  dibujo: libros
+  previsto: 2027
+
+notti:
+  tipo: trabajo
+  rol: "Inventory management system"
+  organizacion: "Microbiology, Hospital Notti"
+  desde: "2026-02"
+  hasta: null
+  detalle:
+    - "Requirements, frontend and backend contributions. In use today."
+  caso: stock-microbiologia-notti
+  dibujo: estante
+
+freelance:
+  tipo: trabajo
+  rol: "Freelance web developer"
+  organizacion: "Clients in different industries"
+  desde: "2026-01"
+  hasta: null
+  detalle:
+    - "Landing pages for local businesses, with Instagram feeds through its official API."
+  caso: tipitipi
+  dibujo: web
+
+airbnb:
+  tipo: trabajo
+  rol: "Host"
+  organizacion: "Airbnb"
+  desde: "2024-03"
+  dibujo: casa
+  hasta: "2025-09"
+  detalle:
+    - "Bookings, complaints and automated guest messages."
+
+laurencio:
+  tipo: trabajo
+  rol: "Receptionist"
+  organizacion: "Centro Médico Laurencio"
+  desde: "2023-02"
+  dibujo: agenda
+  hasta: "2024-11"
+  detalle:
+    - "Schedules, front desk and digitization of medical records."

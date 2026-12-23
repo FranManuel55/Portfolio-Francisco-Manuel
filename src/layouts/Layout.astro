@@ -1,23 +1,80 @@
-<!doctype html>
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro Basics</title>
-	</head>
-	<body>
-		<slot />
-	</body>
-</html>
+---
+import '../styles/global.css';
 
-<style>
-	html,
-	body {
-		margin: 0;
-		width: 100%;
-		height: 100%;
-	}
-</style>
+interface Props {
+  titulo: string;
+  descripcion: string;
+  idioma?: 'es' | 'en';
+}
+
+const { titulo, descripcion, idioma = 'es' } = Astro.props;
+const lang = idioma === 'en' ? 'en' : 'es-AR';
+const ogLocale = idioma === 'en' ? 'en_US' : 'es_AR';
+const ogAlterno = idioma === 'en' ? 'es_AR' : 'en_US';
+---
+
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titulo}</title>
+    <meta name="description" content={descripcion} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+
+    {/* Se precargan DOS de las cuatro caras: la mincho 700 es el titular, que
+        es el LCP, y la kaku 400 es todo el cuerpo. Las otras dos (mincho 400
+        y kaku 500) entran después, cuando ya hay algo que leer. Precargar las
+        cuatro competiría con el LCP en vez de ayudarlo. */}
+    <link rel="preload" href="/fonts/mincho-700.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/kaku-400.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/kaku-500.woff2" as="font" type="font/woff2" crossorigin />
+
+    <meta property="og:type" content="profile" />
+    <meta property="og:locale" content={ogLocale} />
+    <meta property="og:locale:alternate" content={ogAlterno} />
+
+    {/* Las dos versiones se declaran entre sí, así un buscador muestra la
+        que corresponde al idioma de quien busca. */}
+    <link rel="alternate" hreflang="es" href={Astro.site ? new URL('/', Astro.site).href : '/'} />
+    <link rel="alternate" hreflang="en" href={Astro.site ? new URL('/en/', Astro.site).href : '/en/'} />
+    <link rel="alternate" hreflang="x-default" href={Astro.site ? new URL('/', Astro.site).href : '/'} />
+    <meta property="og:title" content={titulo} />
+    <meta property="og:description" content={descripcion} />
+    <meta property="og:site_name" content="Francisco Manuel" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={titulo} />
+    <meta name="twitter:description" content={descripcion} />
+    {Astro.site && <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />}
+    {Astro.site && <meta property="og:url" content={new URL(Astro.url.pathname, Astro.site)} />}
+
+    {/* Corre bloqueante antes del primer pintado para que no haya parpadeo ni
+        un frame de movimiento que el visitante pidió no ver.
+        Estampa data-theme SOLO si hay elección explícita: sin ella el atributo
+        queda ausente y el sitio se ve en oscuro, que es el valor por defecto.
+        try/catch porque localStorage tira en ventana privada. */}
+    <script is:inline>
+      document.documentElement.classList.add('js');
+      (function () {
+        try {
+          var t = localStorage.getItem('tema');
+          if (t === 'dark' || t === 'light') {
+            document.documentElement.setAttribute('data-theme', t);
+          }
+          if (localStorage.getItem('animaciones') === 'off') {
+            document.documentElement.setAttribute('data-animaciones', 'off');
+          }
+          /* claves de versiones viejas: dejaban cosas apagadas sin que nadie
+             lo hubiera pedido en ésta */
+          localStorage.removeItem('movimiento');
+          localStorage.removeItem('petalos');
+        } catch (e) {
+          /* sin almacenamiento: queda el oscuro por defecto */
+        }
+      })();
+    </script>
+  </head>
+
+  <body>
+    <slot />
+  </body>
+</html>

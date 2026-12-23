@@ -1,0 +1,113 @@
+# Todo lo de acá sale de AGENTS.md o del CV. Nada inventado.
+# Primera persona, frases cortas, sin adjetivos inflados.
+general:
+  # Es la carta de presentación: dice cómo trabaja.
+  # Lo que busca ya lo dice «Disponible para pasantía o puesto», arriba de los botones.
+  titular: "Entiendo el problema antes de diseñar el sistema."
+
+  # La porción del titular que lleva el acento. Tiene que aparecer textual
+  # dentro de `titular` o no se resalta nada (no rompe: sólo no resalta).
+  titularResalte: "diseñar el sistema"
+
+  # La línea de prueba. Va en el color de texto, NUNCA en el de acento: texto
+  # coloreado con el acento que no es un enlace le enseña al lector que el
+  # acento no significa enlace.
+  # Dice «se usa actualmente» y no «desde febrero de 2026» porque esa es la
+  # formulación que Francisco confirmó: que febrero sea la fecha de entrada en
+  # uso seguiría siendo una inferencia.
+  pruebaDestacada: "Hice con un compañero el sistema de stock que hoy usa Microbiología del Hospital Notti."
+
+  lema: "Hablo con quienes van a usar el sistema y traduzco lo que necesitan en soluciones concretas."
+
+  # La ficha del héroe: los campos que RRHH tipea en el legajo.
+  # La modalidad la confirmó Francisco: las tres le sirven.
+  # No figura la jornada ni la fecha de arranque porque todavía no las dijo,
+  # y no se inventan.
+  # Prueba de que tratar con gente no es una frase: las dos salen del CV. «+20»
+  # es de febrero de 2023 a noviembre de 2024. El valor final está siempre en
+  # el HTML; los dígitos sólo giran.
+  cifras:
+    - valor: "4,9"
+      texto: "de calificación como host, con más de 100 reseñas"
+    - valor: "+20"
+      texto: "meses en la recepción de un centro médico"
+
+  # Cómo trabajo: los cuatro pasos salen de cómo Francisco describe su trabajo
+  # en `sobreMi` y en el CV (relevar, entender el fondo, traducir, entregar).
+  proceso:
+    - titulo: "Escuchar"
+      texto: "a quien lo va a usar"
+    - titulo: "Relevar"
+      texto: "el problema de fondo"
+    - titulo: "Traducir"
+      texto: "a requerimientos"
+    - titulo: "Entregar"
+      texto: "hasta la publicación"
+
+  # El ejemplo de los cuatro pasos. Sale de `resumen` y `solucion` del caso del
+  # Notti: no agrega nada, no imita la app y no muestra datos.
+  escena:
+    alt: "Cuatro notas de una charla (qué hay, qué entra, quién retiró y cuándo) se ordenan, pasan a ser requerimientos y terminan como partes de una pantalla."
+    nota: "Ejemplo simplificado, no es la app real."
+    pregunta: "¿Para qué?"
+    hoja: "Requerimientos"
+    piezas:
+      - { dicho: "qué hay", requisito: "Ver el inventario", pantalla: "Inventario" }
+      - { dicho: "qué entra", requisito: "Cargar los ingresos", pantalla: "Ingresos" }
+      - { dicho: "quién retiró", requisito: "Registrar quién retira", pantalla: "Responsable" }
+      - { dicho: "cuándo", requisito: "Guardar la fecha", pantalla: "Fecha" }
+
+  ficha:
+    - etiqueta: "Ubicación"
+      valor: "Mendoza, Argentina"
+    - etiqueta: "Carrera"
+      valor: "Ing. en Sistemas de Información, UTN FRM"
+    - etiqueta: "Año"
+      valor: "5.º — egreso estimado 2027"
+    - etiqueta: "Modalidad"
+      valor: "Presencial, híbrido o remoto"
+
+# English version: a translation of the entry above, nothing added.
+en:
+  titular: "I understand the problem before I design the system."
+  titularResalte: "design the system"
+  pruebaDestacada: "With a classmate, I built the inventory system the Microbiology department at Hospital Notti uses today."
+
+  lema: "I talk to the people who will use the system and turn what they need into concrete solutions."
+
+  cifras:
+    - valor: "4.9"
+      texto: "rating as an Airbnb host, over 100 reviews"
+    - valor: "20+"
+      texto: "months at the front desk of a medical center"
+
+  proceso:
+    - titulo: "Listen"
+      texto: "to whoever will use it"
+    - titulo: "Gather"
+      texto: "the underlying problem"
+    - titulo: "Translate"
+      texto: "into requirements"
+    - titulo: "Deliver"
+      texto: "all the way to launch"
+
+  escena:
+    alt: "Four notes from a conversation (what is there, what comes in, who took it and when) get sorted, become requirements and end up as parts of a screen."
+    nota: "Simplified example, not the real app."
+    pregunta: "What for?"
+    hoja: "Requirements"
+    piezas:
+      - { dicho: "what's there", requisito: "See the inventory", pantalla: "Inventory" }
+      - { dicho: "what comes in", requisito: "Log what arrives", pantalla: "Intake" }
+      - { dicho: "who took it", requisito: "Record who takes it", pantalla: "Taken by" }
+      - { dicho: "when", requisito: "Store the date", pantalla: "Date" }
+
+  ficha:
+    - etiqueta: "Location"
+      valor: "Mendoza, Argentina"
+    - etiqueta: "Degree"
+      valor: "Information Systems Engineering, UTN FRM"
+    - etiqueta: "Year"
+      valor: "5th — expected graduation 2027"
+    - etiqueta: "Work mode"
+      valor: "On-site, hybrid or remote"

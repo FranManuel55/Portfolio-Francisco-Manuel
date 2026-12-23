@@ -1,0 +1,22 @@
+---
+/* Una cifra que gira como un contador mecánico al llegar con el scroll.
+   El valor real es el único texto del HTML. Los dígitos anteriores se dibujan
+   con un ::before (attr), debajo del final: la tira baja hasta mostrarlo. Sin
+   soporte, sin JavaScript o con movimiento reducido se ve la cifra y listo. */
+interface Props {
+  valor: string;
+}
+const { valor } = Astro.props;
+const VUELTAS = 6;
+const previos = (d: number) =>
+  Array.from({ length: VUELTAS }, (_, i) => (d + 9 - i) % 10).join('\n');
+---
+
+<strong class="cifra-valor tabular">
+  <span class="solo-lectores">{valor}</span>
+  <span class="tira-fila" aria-hidden="true">{[...valor].map((c, k) =>
+    /\d/.test(c)
+      ? <span class="tira" style={`--k:${k}`}><span data-previos={previos(Number(c))}>{c}</span></span>
+      : <span>{c}</span>
+  )}</span>
+</strong>

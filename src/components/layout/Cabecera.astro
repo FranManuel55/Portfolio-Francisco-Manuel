@@ -1,0 +1,88 @@
+---
+/* La cabecera del sitio, compartida por la portada y las páginas de
+   proyecto.
+
+   - `base` es el prefijo de las anclas: vacío en la portada (anclas puras,
+     así navActiva.ts marca la sección activa) y la URL de la portada en las
+     páginas de proyecto, para que «Experiencia» lleve de vuelta a /#experiencia.
+   - `hrefOtroIdioma` permite que una página de proyecto apunte a SU versión
+     en el otro idioma, y no a la portada. */
+import Pincelada from '../tinta/Pincelada.astro';
+import Torii from '../ui/Torii.astro';
+
+interface Props {
+  sitio: {
+    nombre: string;
+    rotuloSecciones: string;
+    idiomaOtroHref: string;
+    idiomaOtroLang: string;
+    idiomaOtroNombre: string;
+    idiomaOtroRotulo: string;
+    temaRotulo: string;
+    menu: string;
+  };
+  secciones: { id: string; num: string; titulo: string }[];
+  base?: string;
+  hrefOtroIdioma?: string;
+}
+const { sitio, secciones, base = '', hrefOtroIdioma } = Astro.props;
+---
+
+<header class="cabecera no-imprimir">
+  <div class="cabecera-fila">
+    <a href={`${base}#inicio`} class="marca">
+      <span class="sello" aria-hidden="true"><Torii /></span>
+      <span class="marca-nombre">{sitio.nombre}</span>
+    </a>
+    <nav class="nav nav-anclas" aria-label={sitio.rotuloSecciones}>
+      {secciones.map((s) => <a href={`${base}#${s.id}`} class="nav-enlace">{s.titulo}</a>)}
+    </nav>
+    <div class="cabecera-herramientas">
+      {/* Idioma: un enlace de verdad a la otra versión, con hreflang y el
+          nombre escrito en SU idioma, que es lo que busca quien no lee
+          éste. */}
+      <a
+        href={hrefOtroIdioma ?? sitio.idiomaOtroHref}
+        hreflang={sitio.idiomaOtroLang}
+        lang={sitio.idiomaOtroLang}
+        class="herramienta toque"
+        aria-label={sitio.idiomaOtroNombre}
+        title={sitio.idiomaOtroNombre}
+      >
+        <svg class="herramienta-icono" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
+          <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.5" />
+          <path d="M3 12h18M12 3c2.8 3.2 2.8 14.8 0 18M12 3c-2.8 3.2-2.8 14.8 0 18" fill="none" stroke="currentColor" stroke-width="1.5" />
+        </svg>
+        <span class="herramienta-texto">{sitio.idiomaOtroRotulo}</span>
+      </a>
+      {/* Tema: botón de alternar con aria-pressed. Sin JavaScript queda
+          oculto y el sitio se ve en oscuro, que es el valor por defecto. */}
+      <button type="button" class="herramienta toque" data-tema aria-pressed="false" hidden title={sitio.temaRotulo}>
+        <span class="solo-lectores">{sitio.temaRotulo}</span>
+        <svg class="herramienta-icono tema-icono" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
+          <g class="tema-sol">
+            <circle cx="12" cy="12" r="4.2" fill="currentColor" />
+            <path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3l1.7 1.7M17 17l1.7 1.7M5.3 18.7 7 17M17 7l1.7-1.7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+          </g>
+          <path class="tema-luna" d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" fill="currentColor" />
+        </svg>
+      </button>
+    {/* Menú de celular: <details> nativo, así abre y cierra con teclado y
+        sin JavaScript. El script sólo lo cierra al elegir una sección. */}
+    <details class="menu-movil" data-menu>
+      <summary class="menu-boton toque">
+        <span class="menu-icono" aria-hidden="true"><i></i><i></i></span>
+        {sitio.menu}
+      </summary>
+      <nav class="menu-panel" aria-label={sitio.rotuloSecciones}>
+        {secciones.map((s) => (
+          <a href={`${base}#${s.id}`} class="menu-enlace toque">
+            <span class="menu-num" aria-hidden="true">{s.num}</span>{s.titulo}
+          </a>
+        ))}
+      </nav>
+    </details>
+    </div>
+  </div>
+  <div class="progreso-riel" aria-hidden="true"><Pincelada semilla={3} seco={0.3} clase="progreso" /></div>
+</header>

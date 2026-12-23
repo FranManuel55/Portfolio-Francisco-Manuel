@@ -1,0 +1,31 @@
+---
+/* Diagrama de flujo GENÉRICO del sistema de stock del Notti.
+   No muestra pantallas, datos ni nombres: sólo los pasos del proceso, que ya
+   están descritos en el texto del proyecto.
+
+   Es una <ol> de verdad: sin CSS se lee como una lista numerada, y un lector
+   de pantalla anuncia «lista, 4 elementos». Los conectores son decorativos.
+
+   Densidad de rojo CERO: todo en tinta. El rojo está reservado y esto es un
+   hospital pediátrico público. */
+interface Props {
+  rotulo: string;
+  pasos: { titulo: string; texto: string }[];
+  ancho?: boolean; // de corrido en escritorio
+}
+const { rotulo, pasos, ancho = false } = Astro.props;
+---
+
+<figure class:list={['diagrama', ancho && 'diagrama-ancho']}>
+  <figcaption class="diagrama-rotulo">{rotulo}</figcaption>
+  <ol class="diagrama-pasos">
+    {pasos.map((p, i) => (
+      <li class="paso" style={`--i:${i}`}>
+        <span class="paso-num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+        <span class="paso-titulo">{p.titulo}</span>
+        <span class="paso-texto">{p.texto}</span>
+        {i < pasos.length - 1 && <span class="paso-flecha" aria-hidden="true"></span>}
+      </li>
+    ))}
+  </ol>
+</figure>

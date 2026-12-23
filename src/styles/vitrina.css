@@ -1,0 +1,257 @@
+/* ===========================================================================
+   VITRINA DE PROYECTOS (Vitrina.astro + vitrina.ts)
+   =========================================================================== */
+
+/* El margen descuenta el aire del scroll: si no, asomaba la portada. */
+#proyectos { padding-block: clamp(3rem, 2rem + 3vw, 4.5rem); scroll-margin-top: -1rem; }
+
+.vitrina { display: grid; gap: 1.5rem 3.5rem; }
+.vitrina-lista { display: grid; }
+.vitrina-lado .cabeza-ancha { margin-bottom: 0; }
+.vitrina-lado { display: grid; gap: 1.6rem; align-content: start; min-width: 0; }
+/* Sin JavaScript no hay pestañas: los proyectos van uno debajo del otro. */
+:root:not(.js) .vitrina-lista { display: none; }
+
+/* ---- los nombres ---- */
+.ficha-tab {
+  position: relative;
+  display: grid;
+  gap: 0.15rem;
+  align-content: center;
+  padding: 0.95rem 0 1.05rem;
+  background: none;
+  border: 0;
+  border-bottom: 1px solid color-mix(in oklab, var(--color-piedra) 45%, transparent);
+  color: var(--color-muted);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: color 260ms ease;
+}
+.ficha-tab[data-activa] { color: var(--color-tinta); }
+@media (hover: hover) { .ficha-tab:hover { color: var(--color-tinta); } }
+.ficha-tab-corto { display: none; }
+.ficha-tab-titulo { font-family: var(--font-display); font-weight: 700; font-size: clamp(1.35rem, 1rem + 0.7vw, 1.55rem); line-height: 1.2; letter-spacing: -0.02em; }
+.ficha-tab-meta { font-size: var(--text-meta); color: var(--color-muted); }
+.ficha-tab-trazo { position: absolute; left: 0; right: 0; bottom: -4px; height: 7px; color: var(--pig); }
+.ficha-tab .pincel-ventana { transform: translateX(-100%); }
+.ficha-tab[data-activa] .pincel-ventana { transform: none; }
+
+/* ---- cada proyecto ---- */
+.pieza { display: grid; gap: 1.5rem; min-width: 0; }
+.js .pieza-titulo { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.pieza-texto { display: flex; flex-direction: column; gap: 0.75rem; align-items: flex-start; }
+.pieza-texto > * { max-width: 100%; }
+:root:not(.js) .pieza-titulo { font-size: 1.6rem; }
+:root:not(.js) .pieza { padding-block: 2rem; }
+.pieza-resumen { font-size: var(--text-lead); line-height: 1.5; color: var(--color-tinta); }
+.pieza-rol { color: var(--color-tinta-2); }
+.pieza-rol strong { font-weight: 500; color: var(--color-tinta); }
+.pieza-stack { display: flex; flex-wrap: wrap; font-size: var(--text-meta); color: var(--color-muted); }
+.pieza-stack li:not(:last-child)::after { content: ","; margin-right: 0.4em; }
+.pieza-enlaces { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.5rem; margin-top: 0.4rem; }
+.pieza .subrayado { text-decoration-color: var(--pig); }
+
+/* El botón del Notti va en tinta: rojo cero. */
+.pieza-papel .boton-sec { background: transparent; border-color: var(--color-tinta); }
+.pieza-papel .boton-sec::before { background: var(--color-tinta); }
+.pieza-papel .boton-sec:focus-visible { color: var(--color-papel); border-color: var(--color-tinta); }
+@media (hover: hover) { .pieza-papel .boton-sec:hover { color: var(--color-papel); border-color: var(--color-tinta); } }
+
+/* ---- la escena ---- */
+.pieza-escena { position: relative; isolation: isolate; min-width: 0; }
+.pieza-fondo { position: absolute; z-index: -1; left: -6%; right: -10%; top: 24%; height: 58%; color: color-mix(in oklab, var(--pig) 15%, var(--color-papel)); }
+.pieza-papel .pieza-fondo { color: var(--color-papel-3); }
+.equipo { position: relative; aspect-ratio: 16 / 11; }
+
+.compu {
+  position: absolute;
+  left: 0; top: 0;
+  width: 92%;
+  border-radius: 10px;
+  overflow: hidden; /* no clip: iOS 15 no lo conoce y las capturas se salían */
+  background: #0E0B0A;
+  border: 1px solid rgb(255 255 255 / 0.14);
+  box-shadow: 0 50px 70px -40px rgb(0 0 0 / 0.75), 0 18px 28px -18px rgb(0 0 0 / 0.45);
+}
+.compu-barra { display: flex; align-items: center; gap: 6px; height: 30px; padding: 0 0.8rem; background: #29231F; }
+.compu-barra i { flex: none; width: 9px; height: 9px; border-radius: 50%; background: #5E564F; }
+.compu-barra span {
+  margin-left: 0.7rem;
+  padding: 0 0.9rem;
+  border-radius: 999px;
+  background: #16120F;
+  color: #B3AA9C;
+  font-size: 0.72rem;
+  line-height: 19px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+/* min-height: sin esto la caja crece hasta que entran las cuatro pantallas. */
+.pantalla { overflow: hidden; min-height: 0; }
+.pantalla-compu { aspect-ratio: 16 / 10; }
+.cinta img { display: block; width: 100%; height: auto; }
+
+.celu { position: absolute; right: 0; bottom: 0; width: 22%; }
+.celu-marco {
+  padding: 5px;
+  border-radius: 9% / 4.6%;
+  background: #0E0B0A;
+  border: 1px solid rgb(255 255 255 / 0.22);
+  box-shadow: 0 40px 50px -24px rgb(0 0 0 / 0.85), 0 12px 20px -10px rgb(0 0 0 / 0.5);
+}
+.celu .pantalla { aspect-ratio: 1 / 2; border-radius: 7% / 3.5%; }
+
+/* Las hojas del Notti: papel claro en los dos temas. */
+.hoja-carta, .hoja-flujo {
+  position: absolute;
+  background: #FBF8F2;
+  color: #191512;
+  border-radius: 3px;
+  box-shadow: 0 40px 60px -34px rgb(0 0 0 / 0.75), 0 12px 22px -14px rgb(0 0 0 / 0.4);
+}
+.hoja-carta { left: 0; top: 0; width: 82%; padding: 2.2% 2.6%; rotate: -1.6deg; }
+.hoja-carta img { display: block; width: 100%; height: auto; mix-blend-mode: multiply; }
+.pieza-papel .equipo { aspect-ratio: 16 / 11.6; }
+.hoja-flujo { right: 0; bottom: 0; width: 34%; padding: 1rem 1.2rem 1.1rem; rotate: 1.4deg; }
+.hoja-flujo p { font-size: 0.75rem; line-height: 1.35; color: #6B625A; margin-bottom: 0.5rem; }
+.hoja-flujo li { position: relative; padding: 0.24rem 0 0.24rem 1.5rem; font-family: var(--font-display); font-weight: 700; font-size: clamp(0.95rem, 0.7rem + 0.6vw, 1.25rem); line-height: 1.5rem; }
+.hoja-flujo li::before { content: ""; position: absolute; left: 0; top: calc(50% - 6px); width: 12px; height: 12px; border: 2px solid #191512; border-radius: 50%; background: #FBF8F2; z-index: 1; }
+.hoja-riel { position: absolute; left: calc(1.2rem + 5px); bottom: calc(1.1rem + 0.99rem); height: calc(3 * 1.98rem); width: 2px; background: #191512; }
+.hoja-ficha { position: absolute; inset: 0; z-index: 2; }
+.hoja-ficha::before { content: ""; position: absolute; left: -5px; top: -6px; width: 12px; height: 12px; border-radius: 50%; background: #191512; }
+
+/* ---- celular y tablet: los nombres arriba, en fila ---- */
+@media (max-width: 59.99rem) {
+  .vitrina-lista { grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.8fr) minmax(0, 1fr); gap: 0.9rem; }
+  .ficha-tab { padding: 0.5rem 0 0.8rem; align-content: end; }
+  .ficha-tab-titulo { font-size: clamp(1.02rem, 0.7rem + 1.6vw, 1.35rem); line-height: 1.2; }
+  .ficha-tab-meta, .ficha-tab-largo { display: none; }
+  .ficha-tab-corto { display: inline; }
+  /* En la pestaña va el nombre corto; el completo, con su texto. */
+  .js .pieza-titulo { position: static; width: auto; height: auto; overflow: visible; clip-path: none; white-space: normal; font-size: 1.5rem; line-height: 1.2; }
+  .pieza-escena { order: -1; }
+  .pieza-papel .equipo { aspect-ratio: 16 / 12.5; }
+  .hoja-flujo { width: 38%; }
+  .vitrina { position: relative; grid-template-rows: auto auto; touch-action: pan-y pinch-zoom; }
+  .js .pieza { grid-row: 2; grid-column: 1; align-content: start; }
+  /* La que no se ve no ocupa lugar: si no, los proyectos cortos quedaban con
+     un hueco abajo del tamaño del más largo. */
+  .js .pieza:not([data-lado="activa"]) { position: absolute; inset: 0 0 auto; }
+}
+/* Celular acostado: la escena entera no entra de alto, así que va al lado. */
+@media (min-width: 40rem) and (max-width: 59.99rem) and (max-height: 32rem) {
+  .pieza { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); column-gap: 2rem; }
+  .pieza-escena { order: 0; }
+}
+@media (max-width: 40rem) {
+  .pieza-papel .equipo { aspect-ratio: 1 / 1; }
+  .hoja-carta { width: 96%; }
+  .hoja-flujo { width: auto; min-width: 46%; padding: 0.7rem 0.9rem 0.8rem; }
+  .hoja-flujo p { display: none; }
+  .hoja-riel { left: calc(0.9rem + 5px); bottom: calc(0.8rem + 0.99rem); }
+}
+
+/* ---- escritorio: nombres y texto a la izquierda, escena a la derecha.
+   Las piezas comparten la misma celda: cambia cuál se ve, no el alto. ---- */
+@media (min-width: 60rem) {
+  .vitrina { grid-template-columns: minmax(0, 24rem) minmax(0, 1fr); grid-template-rows: auto 1fr; }
+  #proyectos { padding-block: 2.5rem 3.5rem; }
+  .vitrina-lado { grid-area: 1 / 1; position: relative; z-index: 2; }
+  .ficha-tab { padding: 0.7rem 0 0.85rem; }
+  .pieza { grid-template-columns: subgrid; grid-column: 1 / -1; column-gap: 3.5rem; }
+  .js .pieza { grid-row: 1 / -1; grid-template-rows: subgrid; pointer-events: none; }
+  .js .pieza-texto { grid-area: 2 / 1; pointer-events: auto; }
+  .pieza-escena { grid-column: 2; grid-row: 1 / -1; pointer-events: auto; align-self: center; }
+}
+
+.js .pieza:not([data-lado="activa"]) { visibility: hidden; opacity: 0; }
+/* Sólo viaja entre páginas la captura que se está viendo. */
+.js .pieza:not([data-lado="activa"]) .pantalla-compu { view-transition-name: none !important; }
+
+/* ===========================================================================
+   MOVIMIENTO
+   =========================================================================== */
+
+@media (prefers-reduced-motion: no-preference) {
+  /* CAMBIO: la compu entra desde el costado, el celular la sigue más rápido
+     porque está más cerca, y el brochazo de fondo se vuelve a pintar. El que
+     se va sale enseguida, para que no se crucen dos proyectos. */
+  .js .pieza { transition: opacity 260ms ease, visibility 0s linear 260ms; }
+  .js .pieza[data-lado="activa"] { translate: var(--dedo, 0) 0; transition: opacity 420ms ease 120ms, visibility 0s, translate 320ms var(--ease-tinta); }
+  /* El proyecto acompaña al dedo: así se entiende que se puede deslizar. */
+  .js .vitrina[data-arrastra] .pieza[data-lado="activa"] { transition: none; }
+
+  .compu, .celu, .hoja-carta, .hoja-flujo { transition: transform 900ms var(--ease-tinta) 60ms, translate 700ms var(--ease-tinta); }
+  .celu, .hoja-flujo { transition-delay: 160ms, 0ms; }
+  .js .pieza[data-lado="despues"] :is(.compu, .hoja-carta) { transform: translateX(16%); }
+  .js .pieza[data-lado="antes"] :is(.compu, .hoja-carta) { transform: translateX(-12%); }
+  .js .pieza[data-lado="despues"] :is(.celu, .hoja-flujo) { transform: translateX(120%); }
+  .js .pieza[data-lado="antes"] :is(.celu, .hoja-flujo) { transform: translateX(-90%); }
+
+  .pieza-texto > * { transition: transform 600ms var(--ease-tinta), opacity 420ms ease; }
+  .pieza-texto > :nth-child(3) { transition-delay: 60ms; }
+  .pieza-texto > :nth-child(4) { transition-delay: 110ms; }
+  .pieza-texto > :nth-child(5) { transition-delay: 160ms; }
+  .js .pieza:not([data-lado="activa"]) .pieza-texto > * { opacity: 0; transform: translateY(-14px); }
+
+  .pieza-fondo .pincel-ventana, .pieza-fondo .pincel-pigmento { animation: none; transform: none; transition: transform 1200ms cubic-bezier(.5, .05, .2, 1) 100ms; }
+  .js .pieza:not([data-lado="activa"]) .pieza-fondo .pincel-ventana { transform: translateX(-100%); transition-duration: 0s; transition-delay: 260ms; }
+  .js .pieza:not([data-lado="activa"]) .pieza-fondo .pincel-pigmento { transform: translateX(100%); transition-duration: 0s; transition-delay: 260ms; }
+
+  .ficha-tab-titulo { transition: transform 420ms var(--ease-tinta); }
+
+  @media (hover: hover) {
+    @media (min-width: 60rem) { .ficha-tab:hover .ficha-tab-titulo { transform: translateX(6px); } }
+    .compu, .hoja-carta { translate: calc(var(--nx, 0) * -10px) calc(var(--ny, 0) * -6px); }
+    .celu, .hoja-flujo { translate: calc(var(--nx, 0) * 26px) calc(var(--ny, 0) * 14px); }
+    .pieza .boton-sec:hover .flecha { transform: translateX(5px); }
+  }
+
+  /* TURNO: la pincelada bajo el nombre es el reloj; al terminar, vitrina.ts
+     pasa al siguiente. Con el mouse o el foco adentro se detiene. En pantallas
+     táctiles o angostas no corre: cada proyecto tiene su alto y movería lo
+     que estás leyendo más abajo. */
+  .ficha-tab .pincel-ventana, .ficha-tab .pincel-pigmento { animation: none; }
+  @media (hover: hover) and (min-width: 60rem) {
+    .vitrina:not([data-mano]) .ficha-tab[data-activa] .pincel-ventana { animation: ventana-pincel 9s linear both var(--pausa-turno, var(--pausa, running)); }
+    .vitrina:not([data-mano]) .ficha-tab[data-activa] .pincel-pigmento { animation: pigmento-pincel 9s linear both var(--pausa-turno, var(--pausa, running)); }
+    .vitrina:hover, .vitrina:has(:focus-visible) { --pausa-turno: paused; }
+  }
+
+  /* RECORRIDO: la cinta sube una pantalla, espera, y sigue, como alguien que
+     va bajando por el sitio. El celular va a destiempo. Sólo en el proyecto
+     visible: una animación en un elemento oculto cae al hilo principal (57 %). */
+  .pieza[data-lado="activa"] .cinta { animation: recorrer 15s infinite var(--pausa, running); }
+  .pieza[data-lado="activa"] .cinta-celu { animation: recorrer 13s 1.4s infinite var(--pausa, running); }
+  .pieza[data-lado="activa"] .celu-marco { animation: flotar 6s ease-in-out infinite alternate var(--pausa, running); }
+
+  /* La ficha pasa por los cuatro pasos y espera en cada uno. */
+  .pieza[data-lado="activa"] .hoja-ficha { animation: pasos 9s infinite var(--pausa, running); }
+
+  @supports (animation-timeline: view()) {
+    .vitrina { view-timeline: --vitrina block; }
+    .vitrina .equipo { animation: acercar linear both; animation-timeline: var(--sin-fusion, --vitrina); animation-range: entry 0% entry 75%; }
+    .ficha-tab > .ficha-tab-titulo, .ficha-tab > .ficha-tab-meta { animation: aparecer linear both; animation-timeline: var(--sin-fusion, --vitrina); animation-range: entry 5% entry 40%; }
+  }
+}
+
+@keyframes recorrer {
+  0%, 24% { transform: none; animation-timing-function: cubic-bezier(.65, 0, .25, 1); }
+  33%, 57% { transform: translateY(-25%); animation-timing-function: cubic-bezier(.65, 0, .25, 1); }
+  66%, 90% { transform: translateY(-50%); animation-timing-function: cubic-bezier(.65, 0, .25, 1); }
+  100% { transform: translateY(-75%); }
+}
+@keyframes pasos {
+  0%, 14% { transform: none; opacity: 1; }
+  24%, 38% { transform: translateY(33.33%); }
+  48%, 62% { transform: translateY(66.66%); }
+  72%, 90% { transform: translateY(100%); opacity: 1; }
+  95% { transform: translateY(100%); opacity: 0; }
+  96% { transform: none; opacity: 0; }
+  100% { transform: none; opacity: 1; }
+}
+@keyframes acercar { from { transform: translateY(-5%) scale(0.9); } to { transform: none; } }
+
+@media print { .js .pieza { visibility: visible !important; } }

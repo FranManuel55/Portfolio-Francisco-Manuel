@@ -1,0 +1,260 @@
+---
+/* Página de un proyecto. La usan /proyectos/<slug>/ y /en/proyectos/<slug>/:
+   cambia el idioma del contenido, nunca el diseño.
+
+   Orden de lectura pensado para quien evalúa: qué es y dónde verlo arriba
+   (título, categoría, botones), después el caso (problema → resultado), y
+   recién después las capturas. Quien sólo mira 10 segundos se lleva el qué y
+   el enlace; quien lee, el razonamiento. */
+import { getCollection, getEntry, render, type CollectionEntry } from 'astro:content';
+import { Image } from 'astro:assets';
+import Layout from '../layouts/Layout.astro';
+import Cabecera from './layout/Cabecera.astro';
+import Pie from './layout/Pie.astro';
+import Cordillera from './fondo/Cordillera.astro';
+import Pincelada from './tinta/Pincelada.astro';
+import DiagramaFlujo from './ui/DiagramaFlujo.astro';
+import EsquemaLanding from './ui/EsquemaLanding.astro';
+import TarjetaProyecto from './ui/TarjetaProyecto.astro';
+import Cae from './ui/Cae.astro';
+import { pigmentoDe } from '../lib/pigmento';
+import { nombreTransicion, otroIdioma, portada, urlProyecto, type Idioma } from '../lib/rutas';
+
+interface Props {
+  idioma: Idioma;
+  proyecto: CollectionEntry<'proyectos'>;
+}
+const { idioma, proyecto } = Astro.props;
+const d = proyecto.data;
+
+const sitio =
+  (await getEntry('sitio', idioma === 'en' ? 'en' : 'general'))?.data ??
+  (() => {
+    throw new Error('Falta la entrada de sitio.yaml para este idioma.');
+  })();
+
+const { Content } = await render(proyecto);
+
+const inicio = portada(idioma);
+const secciones = [
+  { id: 'proyectos', num: '01', titulo: sitio.secciones.proyectos },
+  { id: 'sobre-mi', num: '02', titulo: sitio.secciones.sobreMi },
+  { id: 'experiencia', num: '03', titulo: sitio.secciones.experiencia },
+  { id: 'herramientas', num: '04', titulo: sitio.secciones.herramientas },
+  { id: 'contacto', num: '05', titulo: sitio.secciones.contacto },
+];
+
+const bloques = ([
+  { rotulo: sitio.rotuloProblema, texto: d.problema },
+  { rotulo: d.rotuloRelevamiento ?? sitio.rotuloRelevamiento, texto: d.relevamiento },
+  { rotulo: sitio.rotuloRequerimientos, texto: d.requerimientos },
+  { rotulo: sitio.rotuloDecision, texto: d.decision },
+  { rotulo: sitio.rotuloSolucion, texto: d.solucion },
+  { rotulo: sitio.rotuloResultado, texto: d.resultado },
+] as { rotulo: string; texto?: string | string[] }[]).filter((b) => b.texto?.length);
+
+const otros = (await getCollection('proyectos', (p) => p.data.idioma === idioma && p.id !== proyecto.id)).sort(
+  (a, b) => a.data.orden - b.data.orden
+);
+---
+
+<Layout titulo={`${d.titulo} — ${sitio.nombre}`} descripcion={d.resumen} idioma={idioma}>
+  <a href="#contenido" class="salto-contenido">{sitio.saltoContenido}</a>
+
+  <Cabecera
+    sitio={sitio}
+    secciones={secciones}
+    base={inicio}
+    hrefOtroIdioma={urlProyecto(otroIdioma(idioma), proyecto.id)}
+  />
+
+  <main id="contenido" class:list={['documento', d.superficie === 'claro' && 'sin-rojo', pigmentoDe(d)]} tabindex="-1">
+    <section class="heroe detalle-heroe">
+      <Cordillera id="d" />
+      <div class="contenedor">
+        <a href={`${inicio}#proyectos`} class="volver toque">
+          <span aria-hidden="true">←</span> {sitio.volverProyectos}
+        </a>
+        <p class="obra-meta detalle-meta entra entra-1">
+          <span>{sitio.categorias[d.categoria]}</span>
+          <span class="tabular">{d.periodo}</span>
+          <span class="estado">{d.estado}</span>
+        </p>
+        <h1 class="detalle-titulo entra entra-2">{d.titulo}</h1>
+        <Pincelada semilla={21} seco={0.9} clase="pincel-titular" />
+        <p class="bajada entra entra-3">{d.resumen}</p>
+        {(d.enlace || d.repo) && (
+          <div class="acciones entra entra-4">
+            {d.enlace && (
+              <a href={d.enlace} class="boton-cv toque" target="_blank" rel="noopener">
+                {sitio.verSitio} <span aria-hidden="true">↗</span>
+                <span class="solo-lectores"> ({sitio.nuevaPestana})</span>
+              </a>
+            )}
+            {d.repo && (
+              <a href={d.repo} class="boton-sec toque" target="_blank" rel="noopener">
+                {sitio.verRepo} <span aria-hidden="true">↗</span>
+                <span class="solo-lectores"> ({sitio.nuevaPestana})</span>
+              </a>
+            )}
+          </div>
+        )}
+      </div>
+    </section>
+
+    {/* La imagen principal: la portada del proyecto, el diagrama genérico o
+        el esquema, en ese orden de preferencia. No se anima: es candidata a
+        LCP. */}
+    <div class="contenedor detalle-visual">
+      {d.miniatura ? (
+        <Image
+          src={d.miniatura}
+          alt={d.miniaturaAlt ?? ''}
+          widths={[640, 1100, 1600]}
+          sizes="(min-width: 70rem) 64rem, 94vw"
+          loading="eager"
+          class="detalle-portada"
+          style={`view-transition-name:${nombreTransicion(proyecto.id)}`}
+        />
+      ) : d.diagrama ? (
+        <DiagramaFlujo rotulo={d.diagramaRotulo ?? ''} pasos={d.pasos} ancho />
+      ) : (
+        <EsquemaLanding rotulo={d.tituloHueco} nota={d.notaHueco} />
+      )}
+    </div>
+
+    <section class="seccion detalle-cuerpo">
+      <div class="contenedor detalle-grid">
+        <div>
+          {bloques.length > 0 && (
+            <dl class="caso caso-detalle">
+              {bloques.map((b) => (
+                <div class="caso-bloque">
+                  <dt>{b.rotulo}</dt>
+                  <dd>{Array.isArray(b.texto) ? <ul class="caso-lista">{b.texto.map((t) => <li>{t}</li>)}</ul> : b.texto}</dd>
+                </div>
+              ))}
+            </dl>
+          )}
+          {proyecto.body?.trim() && (
+            <div class="prosa detalle-prosa">
+              <Content />
+            </div>
+          )}
+        </div>
+
+        <aside class="detalle-ficha" aria-label={sitio.rotuloFicha}>
+          <dl class="ficha">
+            {d.equipo && (
+              <div class="ficha-fila ficha-apilada">
+                <dt>{sitio.rotuloEquipo}</dt>
+                <dd>{d.equipo}</dd>
+              </div>
+            )}
+            {d.rol && (
+              <div class="ficha-fila ficha-apilada">
+                <dt>{sitio.rotuloRol}</dt>
+                <dd>{d.rol}</dd>
+              </div>
+            )}
+            <div class="ficha-fila ficha-apilada">
+              <dt>{sitio.rotuloStack}</dt>
+              <dd>
+                <ul class="chips">
+                  {d.stack.map((t) => <li class="chip">{t}</li>)}
+                </ul>
+              </dd>
+            </div>
+          </dl>
+          {d.notaConfidencialidad && <p class="obra-nota">{d.notaConfidencialidad}</p>}
+        </aside>
+      </div>
+    </section>
+
+    {d.carta && (
+      <section class="seccion seccion-tono" aria-labelledby="carta-titulo">
+        <div class="contenedor">
+          <div class="cabeza-ancha">
+            <h2 class="seccion-titulo" id="carta-titulo"><Cae texto={sitio.rotuloCarta} /></h2>
+            <Pincelada semilla={13} clase="trazo" />
+          </div>
+          <div class="carta">
+            <blockquote class="carta-cita">
+              <p class="lema"><Cae texto={idioma === 'en' ? `“${d.carta.cita}”` : `«${d.carta.cita}»`} /></p>
+              <footer>{d.carta.firma}</footer>
+            </blockquote>
+            <figure class="carta-hoja">
+              <Image src={d.carta.imagen} alt={d.carta.alt} widths={[520, 900, 1488]} sizes="(min-width: 60rem) 34rem, 92vw" loading="lazy" />
+              <figcaption>{d.carta.nota}</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+    )}
+
+    {d.galeria.length > 0 && (
+      <section class="seccion seccion-tono" aria-labelledby="galeria-titulo">
+        <div class="contenedor">
+          <div class="cabeza-ancha">
+            <h2 class="seccion-titulo" id="galeria-titulo"><Cae texto={sitio.rotuloGaleria} /></h2>
+            <Pincelada semilla={13} clase="trazo" />
+          </div>
+          <div class="galeria">
+            {d.galeria.map((g) => (
+              <figure class="galeria-pieza revelar-lento">
+                <div class="galeria-marco"><Image
+                  src={g.src}
+                  alt={g.alt}
+                  widths={[520, 900, 1200]}
+                  sizes="(min-width: 60rem) 32rem, 94vw"
+                  loading="lazy"
+                  class="galeria-img"
+                /></div>
+                <figcaption>{g.pie}</figcaption>
+              </figure>
+            ))}
+          </div>
+        </div>
+      </section>
+    )}
+
+    {otros.length > 0 && (
+      <section class="seccion" aria-labelledby="otros-titulo">
+        <div class="contenedor">
+          <div class="cabeza-ancha">
+            <h2 class="seccion-titulo" id="otros-titulo"><Cae texto={sitio.rotuloOtrosProyectos} /></h2>
+            <Pincelada semilla={29} clase="trazo" />
+          </div>
+          <div class="tarjetas">
+            {otros.map((p) => (
+              <TarjetaProyecto
+                href={urlProyecto(idioma, p.id)}
+                titulo={p.data.titulo}
+                resumen={p.data.resumen}
+                categoria={sitio.categorias[p.data.categoria]}
+                periodo={p.data.periodo}
+                stack={p.data.stack}
+                verProyecto={sitio.verProyecto}
+                miniatura={p.data.miniatura}
+                miniaturaAlt={p.data.miniaturaAlt}
+                transicion={nombreTransicion(p.id)}
+                pasos={p.data.superficie === 'claro' ? p.data.pasos : []}
+                tituloHueco={p.data.tituloHueco}
+                notaHueco={p.data.notaHueco}
+              />
+            ))}
+          </div>
+        </div>
+      </section>
+    )}
+
+    <Pie sitio={sitio} />
+  </main>
+
+  <script>
+    import { activarNav } from './layout/navActiva';
+    import { activarTema } from './layout/tema';
+    activarNav();
+    activarTema();
+  </script>
+</Layout>
